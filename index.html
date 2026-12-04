@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="es" class="no-js">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- SEO -->
+  <title>TrustMe | Servidor de Rust en español · 2x · PvP · Max 4</title>
+  <meta name="description" content="TrustMe: servidor de Rust en español para los que trabajan o estudian. Farmeo x2, loot vanilla, equipos de máximo 4, raids solo fines de semana y wipe cada 2 semanas. Host en Miami.">
+  <meta name="theme-color" content="#0b0c0f">
+
+  <!-- Open Graph / Discord / Twitter
+       TODO: cuando tengas el link de Netlify, reemplaza "https://TU-SITIO.netlify.app" por tu dirección real
+       (Discord necesita la dirección completa para mostrar la imagen). -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_LA">
+  <meta property="og:site_name" content="TrustMe">
+  <meta property="og:title" content="TrustMe | Rust en español · 2x · PvP · Max 4">
+  <meta property="og:description" content="Rust en español para los que trabajan o estudian. Raids solo fines de semana, wipe cada 2 semanas, staff activo.">
+  <meta property="og:url" content="https://TU-SITIO.netlify.app/">
+  <meta property="og:image" content="https://TU-SITIO.netlify.app/img/header.png">
+  <meta property="og:image:width" content="512">
+  <meta property="og:image:height" content="256">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="TrustMe | Rust en español">
+  <meta name="twitter:description" content="Rust en español para los que trabajan o estudian. Raids solo fines de semana.">
+  <meta name="twitter:image" content="https://TU-SITIO.netlify.app/img/header.png">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="img/favicon.png">
+  <link rel="apple-touch-icon" href="img/logo.png">
+
+  <!-- Fuentes -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Bootstrap 5.3 + Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+
+  <!-- Estilos propios -->
+  <link href="css/style.css" rel="stylesheet">
+</head>
+<body data-bs-theme="dark">
+
+  <a class="saltar-contenido" href="#contenido">Saltar al contenido</a>
+
+  <!-- ========== NAVBAR ========== -->
+  <header>
+    <nav class="navbar navbar-expand-xl navbar-trustme fixed-top" id="navbar" aria-label="Navegación principal">
+      <div class="container">
+        <a class="navbar-brand" href="#inicio">
+          <img src="img/logo.png" alt="" width="40" height="40">
+          TrustMe
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu" aria-controls="menu" aria-expanded="false" aria-label="Abrir menú">
+          <i class="bi bi-list" aria-hidden="true"></i>
+        </button>
+        <div class="collapse navbar-collapse" id="menu">
+          <ul class="navbar-nav ms-auto align-items-xl-center">
+            <li class="nav-item"><a class="nav-link" href="#inicio">Inicio</a></li>
+            <li class="nav-item"><a class="nav-link" href="#servidor">Servidor</a></li>
+            <li class="nav-item"><a class="nav-link" href="#mods">Mods</a></li>
+            <li class="nav-item"><a class="nav-link" href="#horarios">Raids y wipes</a></li>
+            <li class="nav-item"><a class="nav-link" href="#reglas">Reglas</a></li>
+            <li class="nav-item"><a class="nav-link" href="#comandos">Comandos</a></li>
+            <li class="nav-item"><a class="nav-link" href="#unirse">Unirse</a></li>
+            <li class="nav-item"><a class="nav-link" href="donar.html">Donar</a></li>
+            <li class="nav-item ms-xl-2 mt-2 mt-xl-0">
+              <a class="btn-tm btn-tm-sm btn-discord" href="https://discord.gg/Yd8arZXkwJ" target="_blank" rel="noopener">
+                <i class="bi bi-discord" aria-hidden="true"></i> Discord
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main id="contenido">
+
+    <!-- ========== HERO ========== -->
+    <section class="hero text-center" id="inicio">
+      <div class="hero-fondo" aria-hidden="true"></div>
+      <div class="container">
+        <img class="hero-logo revelar" src="img/logo.png" alt="Logo de TrustMe" width="140" height="140">
+        <h1 class="hero-titulo revelar">TrustMe</h1>
+        <p class="hero-subtitulo revelar">Rust en español para los que trabajan o estudian.</p>
+
+        <ul class="badges revelar" aria-label="Características del servidor">
+          <li class="badge-tm badge-dorado">2x</li>
+          <li class="badge-tm">PvP</li>
+          <li class="badge-tm">Max 4</li>
+          <li class="badge-tm">Clans ON</li>
+          <li class="badge-tm">Noob Friendly</li>
+          <li class="badge-tm">ESP</li>
+        </ul>
+
+        <div class="hero-botones revelar">
+          <a class="btn-tm btn-tm-lg btn-neon" href="steam://connect/45.126.211.33:28015">
+            <i class="bi bi-play-fill" aria-hidden="true"></i> Conectar ahora
+          </a>
+          <a class="btn-tm btn-tm-lg btn-discord" href="https://discord.gg/Yd8arZXkwJ" target="_blank" rel="noopener">
+            <i class="bi bi-discord" aria-hidden="true"></i> Unirse al Discord
+          </a>
+        </div>
+
+        <div class="revelar">
+          <div class="caja-copiar">
+            <span class="etiqueta">IP</span>
+            <span class="valor">45.126.211.33:28015</span>
+            <button class="btn-icono" type="button" data-copiar="45.126.211.33:28015" aria-label="Copiar IP del servidor">
+              <i class="bi bi-copy" aria-hidden="true"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+      <a class="hero-scroll" href="#servidor" aria-label="Bajar a la información del servidor">
+        <i class="bi bi-chevron-double-down" aria-hidden="true"></i>
+      </a>
+    </section>
+
+    <!-- ========== RESUMEN (cifras animadas) ========== -->
+    <section class="seccion pb-0" id="servidor" aria-labelledby="titulo-resumen">
+      <div class="container">
+        <h2 class="visually-hidden" id="titulo-resumen">Resumen del servidor</h2>
+        <div class="row g-3 g-md-4 row-cols-2 row-cols-md-3 row-cols-lg-5 justify-content-center">
+          <div class="col revelar">
+            <div class="tarjeta tarjeta-hover cifra">
+              <span class="cifra-valor texto-neon">x<span data-contar="2">2</span></span>
+              <span class="cifra-texto">Farmeo</span>
+            </div>
+          </div>
+          <div class="col revelar" style="--retraso: .08s">
+            <div class="tarjeta tarjeta-hover cifra">
+              <span class="cifra-valor texto-neon" data-contar="4">4</span>
+              <span class="cifra-texto">Máx. por equipo</span>
+            </div>
+          </div>
+          <div class="col revelar" style="--retraso: .16s">
+            <div class="tarjeta tarjeta-hover cifra">
+              <span class="cifra-valor texto-neon" data-contar="8">8</span>
+              <span class="cifra-texto">Máx. por clan</span>
+            </div>
+          </div>
+          <div class="col revelar" style="--retraso: .24s">
+            <div class="tarjeta tarjeta-hover cifra">
+              <span class="cifra-valor texto-neon" data-contar="14">14</span>
+              <span class="cifra-texto">Días por wipe</span>
+            </div>
+          </div>
+          <div class="col revelar" style="--retraso: .32s">
+            <div class="tarjeta tarjeta-hover cifra">
+              <span class="cifra-valor cifra-palabra texto-fuego">Sáb–Dom</span>
+              <span class="cifra-texto">Raids</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== NUESTRO OBJETIVO ========== -->
+    <section class="seccion" id="objetivo" aria-labelledby="titulo-objetivo">
+      <div class="container">
+        <div class="row align-items-center g-4 g-lg-5">
+          <div class="col-lg-7 revelar">
+            <span class="etiqueta-seccion">Nuestro objetivo</span>
+            <h2 class="titulo-seccion" id="titulo-objetivo">Juega cuando <span class="texto-neon">puedas</span>.</h2>
+            <p class="objetivo-cita">Rust de verdad, sin que te cueste la vida real.</p>
+            <p class="objetivo-texto">
+              TrustMe es Rust en español pensado para quienes <strong>trabajan o estudian</strong>.
+              Una experiencia <strong>vanilla mejorada</strong>: la esencia de Rust de siempre, solo con
+              ajustes de calidad de vida.
+            </p>
+            <p class="objetivo-texto">
+              Juega unas horas por la noche y el fin de semana sin volver a una base vacía después del trabajo
+              o de clases. Comunidad sana, staff activo y <strong class="texto-dorado">cero tolerancia a tramposos</strong>.
+            </p>
+            <p class="objetivo-texto mb-0">
+              <i class="bi bi-geo-alt-fill texto-neon" aria-hidden="true"></i>
+              Host en <strong>Miami</strong>: buen ping para Centroamérica y Latinoamérica.
+            </p>
+          </div>
+          <div class="col-lg-5 text-center revelar" style="--retraso: .15s">
+            <img class="objetivo-imagen" src="img/logo.png" alt="Logo de TrustMe sobre placas de metal" width="420" height="420" loading="lazy">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== CARACTERÍSTICAS ========== -->
+    <section class="seccion seccion-alt" id="caracteristicas" aria-labelledby="titulo-caracteristicas">
+      <div class="container">
+        <div class="text-center revelar">
+          <span class="etiqueta-seccion">Características</span>
+          <h2 class="titulo-seccion" id="titulo-caracteristicas">Así se juega en TrustMe</h2>
+          <p class="intro-seccion">Todo lo que necesitas saber del servidor, en corto.</p>
+        </div>
+
+        <div class="row g-3 g-md-4 lista-caracteristicas">
+          <div class="col-md-6 col-lg-4 revelar">
+            <div class="tarjeta tarjeta-hover">
+              <span class="icono-tarjeta icono-dorado"><i class="bi bi-graph-up-arrow" aria-hidden="true"></i></span>
+              <div>
+                <h3>Farmeo x2</h3>
+                <p>El doble de recursos al farmear, con <strong>loot vanilla</strong>.</p>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-4 revelar" style="--retraso: .05s">
+            <div class="tarjeta tarjeta-hover">
+              <span class="icono-tarjeta"><i class="bi bi-arrow-repeat" aria-hidden="true"></i></span>
+              <div>
+                <h3>Wipe cada 2 semanas</h3>
+                <p>Los <strong>jueves</strong>, junto al wipe forzado de Rust. Los blueprints no se conservan.</p>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-4 revelar" style="--retraso: .1s">
+            <div class="tarjeta tarjeta-hover">
+              <span class="icono-tarjeta"><i class="bi bi-house-heart" aria-hidden="true"></i></span>
+              <div>
+                <h3>Low upkeep</h3>
+                <p>Tu base aguanta más si no te conectas unos días.</p>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-4 revelar">
+            <div class="tarjeta tarjeta-hover">
+              <span class="icono-tarjeta"><i class="bi bi-people-fill" aria-hidden="true"></i></span>
+              <div>
+                <h3>Máx. 4 · Clanes de 8</h3>
+                <p>Equipos de hasta 4. Dos equipos pueden formar un <strong>clan</strong> (máximo 8) con el sistema nativo de Rust.</p>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-4 revelar" style="--retraso: .05s">
+            <div class="tarjeta tarjeta-hover">
+              <span class="icono-tarjeta icono-fuego"><i class="bi bi-fire" aria-hidden="true"></i></span>
+              <div>
+                <h3>Full PvP · Raids finde</h3>
+                <p>PvP todos los días, pero <strong>raids solo sábados y domingos</strong> (hora CR).</p>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-4 revelar" style="--retraso: .1s">
+            <div class="tarjeta tarjeta-hover">
+              <span class="icono-tarjeta"><i class="bi bi-shield-lock" aria-hidden="true"></i></span>
+              <div>
+                <h3>Base protegida entre semana</h3>
+                <p>Con armario (TC) tu base está protegida automáticamente. El twig y lo que no tiene TC sí se puede romper.</p>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-4 revelar">
+            <div class="tarjeta tarjeta-hover">
+              <span class="icono-tarjeta"><i class="bi bi-journal-check" aria-hidden="true"></i></span>
+              <div>
+                <h3>Blueprints compartidos</h3>
+                <p>Con tu equipo, y acceso automático a la base del equipo.</p>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-4 revelar" style="--retraso: .05s">
+            <div class="tarjeta tarjeta-hover">
+              <span class="icono-tarjeta"><i class="bi bi-emoji-smile" aria-hidden="true"></i></span>
+              <div>
+                <h3>Noob friendly</h3>
+                <p>¿Recién empiezas? Aquí hay espacio para aprender sin que te frustren.</p>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-4 revelar" style="--retraso: .1s">
+            <div class="tarjeta tarjeta-hover">
+              <span class="icono-tarjeta icono-dorado"><i class="bi bi-translate" aria-hidden="true"></i></span>
+              <div>
+                <h3>Todo en español</h3>
+                <p>Comunidad, staff y soporte en español. Hora oficial: Costa Rica (UTC−6).</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== MODS DEL SERVIDOR ========== -->
+    <section class="seccion" id="mods" aria-labelledby="titulo-mods">
+      <div class="container">
+        <div class="text-center revelar">
+          <span class="etiqueta-seccion">Mods del servidor</span>
+          <h2 class="titulo-seccion" id="titulo-mods">Vanilla, pero <span class="texto-neon">mejorado</span></h2>
+          <p class="intro-seccion">Sistemas hechos para que el servidor sea justo, sano y divertido.</p>
+        </div>
+
+        <div class="row g-3 g-md-4">
+          <!-- 1 -->
+          <div class="col-md-6 col-lg-4 revelar">
+            <article class="tarjeta tarjeta-hover tarjeta-mod">
+              <span class="mod-numero">01</span>
+              <span class="icono-tarjeta icono-fuego"><i class="bi bi-calendar-week" aria-hidden="true"></i></span>
+              <h3>Raids solo fin de semana</h3>
+              <p>Bases con TC protegidas de lunes a viernes. Anuncio en pantalla con sonido cuando se abren y se cierran las raids, e indicador fijo <strong>RAIDS ON / OFF</strong> (se oculta con <code>/raidhud</code>).</p>
+            </article>
+          </div>
+          <!-- 2 -->
+          <div class="col-md-6 col-lg-4 revelar" style="--retraso: .05s">
+            <article class="tarjeta tarjeta-hover tarjeta-mod">
+              <span class="mod-numero">02</span>
+              <span class="icono-tarjeta icono-dorado"><i class="bi bi-bar-chart-line" aria-hidden="true"></i></span>
+              <h3>Ranking del wipe</h3>
+              <p>Tus estadísticas, "Los mejores" y Top 30 con <code>/pr</code>: kills, headshots, kill más lejana, K/D, farmeo, helis derribados, pesca, construcción, horas jugadas y más.</p>
+            </article>
+          </div>
+          <!-- 3 -->
+          <div class="col-md-6 col-lg-4 revelar" style="--retraso: .1s">
+            <article class="tarjeta tarjeta-hover tarjeta-mod">
+              <span class="mod-numero">03</span>
+              <span class="icono-tarjeta icono-dorado"><i class="bi bi-award" aria-hidden="true"></i></span>
+              <h3>Títulos en el chat</h3>
+              <p>El mejor de cada categoría lleva su título en el chat y recibe el <strong>rol en Discord</strong>.</p>
+              <ul class="lista-titulos" aria-label="Títulos disponibles">
+                <li>Asesino</li><li>Intocable</li><li>Francotirador</li><li>Tirador</li>
+                <li>Cazahelis</li><li>Rompetanques</li><li>Farmeador</li><li>Arquitecto</li>
+                <li>Pescador</li><li>Cazador</li><li>Veterano</li>
+              </ul>
+            </article>
+          </div>
+          <!-- 4 -->
+          <div class="col-md-6 col-lg-4 revelar">
+            <article class="tarjeta tarjeta-hover tarjeta-mod">
+              <span class="mod-numero">04</span>
+              <span class="icono-tarjeta icono-dorado"><i class="bi bi-trophy" aria-hidden="true"></i></span>
+              <h3>Ranking en vivo y Salón de la Fama</h3>
+              <p>El ranking se actualiza solo en Discord, y los ganadores de cada wipe quedan en el <strong>Salón de la Fama</strong>.</p>
+            </article>
+          </div>
+          <!-- 5 -->
+          <div class="col-md-6 col-lg-4 revelar" style="--retraso: .05s">
+            <article class="tarjeta tarjeta-hover tarjeta-mod">
+              <span class="mod-numero">05</span>
+              <span class="icono-tarjeta"><i class="bi bi-clock-history" aria-hidden="true"></i></span>
+              <h3>Top de horas</h3>
+              <p>Con <code>/top</code> ves quién ha jugado más este wipe. El tiempo AFK no cuenta.</p>
+            </article>
+          </div>
+          <!-- 6 -->
+          <div class="col-md-6 col-lg-4 revelar" style="--retraso: .1s">
+            <article class="tarjeta tarjeta-hover tarjeta-mod">
+              <span class="mod-numero">06</span>
+              <span class="icono-tarjeta"><i class="bi bi-patch-check" aria-hidden="true"></i></span>
+              <h3>Verificación con Discord</h3>
+              <p>Cuentas reales y menos tramposos. Con <code>/auth</code> se abre una ventana con tu código: cópialo y pégalo en el canal <strong>#verificacion</strong>.</p>
+            </article>
+          </div>
+          <!-- 7 -->
+          <div class="col-md-6 col-lg-4 revelar">
+            <article class="tarjeta tarjeta-hover tarjeta-mod">
+              <span class="mod-numero">07</span>
+              <span class="icono-tarjeta"><i class="bi bi-shield-exclamation" aria-hidden="true"></i></span>
+              <h3>Anticheat propio</h3>
+              <p>Detecta movimientos y disparos imposibles y avisa al staff al instante. Reporta con <strong>F7</strong> o en Discord.</p>
+            </article>
+          </div>
+          <!-- 8 -->
+          <div class="col-md-6 col-lg-4 revelar" style="--retraso: .05s">
+            <article class="tarjeta tarjeta-hover tarjeta-mod">
+              <span class="mod-numero">08</span>
+              <span class="icono-tarjeta"><i class="bi bi-person-plus" aria-hidden="true"></i></span>
+              <h3>Busco equipo</h3>
+              <p>Los mensajes de <strong>#reclutamiento</strong> en Discord aparecen en el chat del juego para encontrar equipo fácil (se ocultan con <code>/hidedc</code>).</p>
+            </article>
+          </div>
+          <!-- 9 -->
+          <div class="col-md-6 col-lg-4 revelar" style="--retraso: .1s">
+            <article class="tarjeta tarjeta-hover tarjeta-mod">
+              <span class="mod-numero">09</span>
+              <span class="icono-tarjeta"><i class="bi bi-layers" aria-hidden="true"></i></span>
+              <h3>Blueprints de equipo</h3>
+              <p>Comparte blueprints con los compañeros de tu equipo que estén conectados.</p>
+            </article>
+          </div>
+          <!-- 10 -->
+          <div class="col-md-6 col-lg-4 revelar">
+            <article class="tarjeta tarjeta-hover tarjeta-mod">
+              <span class="mod-numero">10</span>
+              <span class="icono-tarjeta"><i class="bi bi-crosshair" aria-hidden="true"></i></span>
+              <h3>Kill feed e impactos</h3>
+              <p>Kill feed con <code>/feed</code> e indicador de impacto con <code>/hit</code>.</p>
+            </article>
+          </div>
+          <!-- 11 -->
+          <div class="col-md-6 col-lg-4 revelar" style="--retraso: .05s">
+            <article class="tarjeta tarjeta-hover tarjeta-mod">
+              <span class="mod-numero">11</span>
+              <span class="icono-tarjeta"><i class="bi bi-flag" aria-hidden="true"></i></span>
+              <h3>Clanes nativos</h3>
+              <p>Clanes de hasta 8 jugadores (2 equipos de 4), con reglas claras.</p>
+            </article>
+          </div>
+          <!-- 12 -->
+          <div class="col-md-6 col-lg-4 revelar" style="--retraso: .1s">
+            <article class="tarjeta tarjeta-hover tarjeta-mod">
+              <span class="mod-numero">12</span>
+              <span class="icono-tarjeta"><i class="bi bi-broadcast" aria-hidden="true"></i></span>
+              <h3>Reinicios suaves y estado</h3>
+              <p>Reinicios con aviso previo, y el estado del servidor en Discord: en línea, jugadores y próximo wipe.</p>
+            </article>
+          </div>
+          <!-- 13 -->
+          <div class="col-md-6 col-lg-4 revelar">
+            <article class="tarjeta tarjeta-hover tarjeta-mod">
+              <span class="mod-numero">13</span>
+              <span class="icono-tarjeta"><i class="bi bi-info-circle" aria-hidden="true"></i></span>
+              <h3>Info y bot de ayuda</h3>
+              <p>Panel de información con <code>/info</code> y bot en el chat: <code>!rules</code>, <code>!verificar</code>, <code>!discord</code>, <code>!ranking</code>.</p>
+            </article>
+          </div>
+          <!-- 14 -->
+          <div class="col-md-6 col-lg-4 revelar" style="--retraso: .05s">
+            <article class="tarjeta tarjeta-hover tarjeta-mod">
+              <span class="mod-numero">14</span>
+              <span class="icono-tarjeta"><i class="bi bi-person-x" aria-hidden="true"></i></span>
+              <h3>Filtro de cuentas</h3>
+              <p>Protege al servidor de cuentas sospechosas, nuevas o baneadas.</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== RAIDS Y WIPES (contadores en vivo) ========== -->
+    <section class="seccion seccion-alt" id="horarios" aria-labelledby="titulo-horarios">
+      <div class="container">
+        <div class="text-center revelar">
+          <span class="etiqueta-seccion">Horarios · hora de Costa Rica</span>
+          <h2 class="titulo-seccion" id="titulo-horarios">Raids y wipes</h2>
+          <p class="intro-seccion">Raids de sábado 00:00 a lunes 00:00 (hora CR). Wipe cada 2 semanas, los jueves.</p>
+        </div>
+
+        <div class="row g-4">
+          <!-- Tarjeta Raids -->
+          <div class="col-lg-6 revelar">
+            <div class="tarjeta tarjeta-reloj" id="tarjeta-raids">
+              <p class="etiqueta-reloj">Raids</p>
+              <span class="estado-raids" id="estado-raids">RAIDS OFF</span>
+              <p class="texto-contador" id="texto-raids">Calculando…</p>
+              <div class="contador" id="contador-raids" aria-live="off">
+                <div class="contador-bloque"><span data-unidad="d">0</span><small>días</small></div>
+                <div class="contador-bloque"><span data-unidad="h">0</span><small>horas</small></div>
+                <div class="contador-bloque"><span data-unidad="m">0</span><small>min</small></div>
+                <div class="contador-bloque"><span data-unidad="s">0</span><small>seg</small></div>
+              </div>
+              <p class="nota-reloj">Entre semana las bases con TC están protegidas.</p>
+            </div>
+          </div>
+
+          <!-- Tarjeta Próximo wipe -->
+          <div class="col-lg-6 revelar" style="--retraso: .1s">
+            <div class="tarjeta tarjeta-reloj" id="tarjeta-wipe">
+              <p class="etiqueta-reloj">Próximo wipe</p>
+              <span class="wipe-fecha texto-neon" id="fecha-wipe">—</span>
+              <p class="texto-contador" id="texto-wipe">Faltan</p>
+              <div class="contador" id="contador-wipe" aria-live="off">
+                <div class="contador-bloque"><span data-unidad="d">0</span><small>días</small></div>
+                <div class="contador-bloque"><span data-unidad="h">0</span><small>horas</small></div>
+                <div class="contador-bloque"><span data-unidad="m">0</span><small>min</small></div>
+                <div class="contador-bloque"><span data-unidad="s">0</span><small>seg</small></div>
+              </div>
+              <p class="nota-reloj">Hora aprox.: 18:00 CR. Depende de cuándo Facepunch saca la actualización.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== REGLAS ========== -->
+    <section class="seccion" id="reglas" aria-labelledby="titulo-reglas">
+      <div class="container">
+        <div class="row g-4 g-lg-5">
+          <div class="col-lg-4 revelar">
+            <span class="etiqueta-seccion">Reglas</span>
+            <h2 class="titulo-seccion" id="titulo-reglas">Juego limpio</h2>
+            <p>Pocas reglas, claras y para todos. Si las respetas, la vas a pasar bien.</p>
+          </div>
+          <div class="col-lg-8">
+            <ol class="lista-reglas">
+              <li class="revelar"><span><strong>Respeto:</strong> nada de racismo, acoso ni insultos graves.</span></li>
+              <li class="revelar"><span><strong>Prohibido</strong> usar hacks, scripts, macros o exploits.</span></li>
+              <li class="revelar"><span><strong>Máximo 4 jugadores por equipo.</strong> Un clan puede unir 2 equipos (máximo 8).</span></li>
+              <li class="revelar"><span>Los equipos de un mismo clan <strong>no pueden raidear, defender ni hacer monumentos juntos</strong>.</span></li>
+              <li class="revelar"><span><strong>Raids solo sábados y domingos</strong> (hora CR), <strong>máximo 2 por equipo por día</strong>.</span></li>
+              <li class="revelar"><span>A un mismo equipo <strong>solo se le puede raidear una vez por fin de semana</strong>.</span></li>
+              <li class="revelar"><span>Entre semana las bases con armario (TC) están protegidas automáticamente. El twig y las construcciones sin TC sí se pueden romper cualquier día.</span></li>
+              <li class="revelar"><span>Es <strong>obligatorio</strong> estar en nuestro Discord y <strong>verificar tu cuenta con <code>/auth</code></strong>.</span></li>
+            </ol>
+            <p class="nota-reglas revelar">
+              <i class="bi bi-flag-fill texto-dorado" aria-hidden="true"></i>
+              Reportes con <strong>F7</strong> o en Discord. Las reglas completas y las sanciones están en Discord.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== COMANDOS ========== -->
+    <section class="seccion seccion-alt" id="comandos" aria-labelledby="titulo-comandos">
+      <div class="container">
+        <div class="text-center revelar">
+          <span class="etiqueta-seccion">Comandos</span>
+          <h2 class="titulo-seccion" id="titulo-comandos">Comandos para jugadores</h2>
+          <p class="intro-seccion">Escríbelos en el chat del juego. Haz clic en cualquiera para copiarlo.</p>
+        </div>
+
+        <div class="buscador revelar">
+          <i class="bi bi-search" aria-hidden="true"></i>
+          <label class="visually-hidden" for="buscar-comando">Buscar comando</label>
+          <input type="search" id="buscar-comando" placeholder="Buscar comando…" autocomplete="off">
+        </div>
+
+        <!-- Cada botón copia el valor de data-copiar -->
+        <div class="row g-3" id="lista-comandos">
+          <div class="col-md-6 col-xl-4"><button class="comando" type="button" data-copiar="/info"><span class="comando-nombre">/info</span><span class="comando-desc">Abre el panel de información del servidor</span><i class="bi bi-copy" aria-hidden="true"></i></button></div>
+          <div class="col-md-6 col-xl-4"><button class="comando" type="button" data-copiar="/discord"><span class="comando-nombre">/discord</span><span class="comando-desc">Abre una ventana para copiar el link del Discord</span><i class="bi bi-copy" aria-hidden="true"></i></button></div>
+          <div class="col-md-6 col-xl-4"><button class="comando" type="button" data-copiar="/auth"><span class="comando-nombre">/auth</span><span class="comando-desc">Verifica tu cuenta con Discord (obligatorio)</span><i class="bi bi-copy" aria-hidden="true"></i></button></div>
+          <div class="col-md-6 col-xl-4"><button class="comando" type="button" data-copiar="/pr"><span class="comando-nombre">/pr</span><span class="comando-desc">Ranking del wipe: tus estadísticas, los mejores y el Top 30</span><i class="bi bi-copy" aria-hidden="true"></i></button></div>
+          <div class="col-md-6 col-xl-4"><button class="comando" type="button" data-copiar="/top"><span class="comando-nombre">/top</span><span class="comando-desc">Jugadores con más horas este wipe</span><i class="bi bi-copy" aria-hidden="true"></i></button></div>
+          <div class="col-md-6 col-xl-4"><button class="comando" type="button" data-copiar="/pop"><span class="comando-nombre">/pop</span><span class="comando-desc">Cuántos jugadores hay conectados</span><i class="bi bi-copy" aria-hidden="true"></i></button></div>
+          <div class="col-md-6 col-xl-4"><button class="comando" type="button" data-copiar="/bs"><span class="comando-nombre">/bs</span><span class="comando-desc">Opciones para compartir blueprints con tu equipo</span><i class="bi bi-copy" aria-hidden="true"></i></button></div>
+          <div class="col-md-6 col-xl-4"><button class="comando" type="button" data-copiar="/feed"><span class="comando-nombre">/feed</span><span class="comando-desc">Activar o desactivar el kill feed</span><i class="bi bi-copy" aria-hidden="true"></i></button></div>
+          <div class="col-md-6 col-xl-4"><button class="comando" type="button" data-copiar="/hit"><span class="comando-nombre">/hit</span><span class="comando-desc">Opciones del indicador de impacto</span><i class="bi bi-copy" aria-hidden="true"></i></button></div>
+          <div class="col-md-6 col-xl-4"><button class="comando" type="button" data-copiar="/raidhud"><span class="comando-nombre">/raidhud</span><span class="comando-desc">Mostrar u ocultar el indicador RAIDS ON / OFF</span><i class="bi bi-copy" aria-hidden="true"></i></button></div>
+          <div class="col-md-6 col-xl-4"><button class="comando" type="button" data-copiar="/hidedc"><span class="comando-nombre">/hidedc</span><span class="comando-desc">Mostrar u ocultar los mensajes de #reclutamiento en el chat</span><i class="bi bi-copy" aria-hidden="true"></i></button></div>
+          <div class="col-md-6 col-xl-4"><button class="comando" type="button" data-copiar="!rules"><span class="comando-nombre">!rules</span><span class="comando-desc">Muestra las reglas en el chat</span><i class="bi bi-copy" aria-hidden="true"></i></button></div>
+          <div class="col-md-6 col-xl-4"><button class="comando" type="button" data-copiar="!verificar"><span class="comando-nombre">!verificar</span><span class="comando-desc">Explica cómo verificar tu cuenta</span><i class="bi bi-copy" aria-hidden="true"></i></button></div>
+          <div class="col-md-6 col-xl-4"><button class="comando" type="button" data-copiar="!discord"><span class="comando-nombre">!discord</span><span class="comando-desc">Muestra el link del Discord</span><i class="bi bi-copy" aria-hidden="true"></i></button></div>
+          <div class="col-md-6 col-xl-4"><button class="comando" type="button" data-copiar="!ranking"><span class="comando-nombre">!ranking</span><span class="comando-desc">Explica cómo ver el ranking (también <code>!top</code>)</span><i class="bi bi-copy" aria-hidden="true"></i></button></div>
+        </div>
+        <p class="sin-resultados" id="sin-resultados">No encontramos ese comando.</p>
+
+        <p class="text-center mt-4 mb-0 revelar">
+          <i class="bi bi-info-circle" aria-hidden="true"></i>
+          Los clanes se crean y administran desde el menú de clanes del propio juego.
+        </p>
+      </div>
+    </section>
+
+    <!-- ========== CÓMO UNIRSE ========== -->
+    <section class="seccion" id="unirse" aria-labelledby="titulo-unirse">
+      <div class="container">
+        <div class="text-center revelar">
+          <span class="etiqueta-seccion">Cómo unirse</span>
+          <h2 class="titulo-seccion" id="titulo-unirse">Entra en 4 pasos</h2>
+          <p class="intro-seccion">En un par de minutos ya estás jugando.</p>
+        </div>
+
+        <ol class="pasos mx-auto col-lg-10 px-0">
+          <!-- Paso 1 -->
+          <li class="tarjeta paso revelar">
+            <span class="paso-numero">1</span>
+            <div>
+              <h3>Únete al Discord</h3>
+              <p>Es obligatorio. Ahí están las reglas completas, los anuncios y el soporte.</p>
+              <a class="btn-tm btn-discord" href="https://discord.gg/Yd8arZXkwJ" target="_blank" rel="noopener">
+                <i class="bi bi-discord" aria-hidden="true"></i> Unirse al Discord
+              </a>
+            </div>
+          </li>
+          <!-- Paso 2 -->
+          <li class="tarjeta paso revelar">
+            <span class="paso-numero">2</span>
+            <div class="min-w-0">
+              <h3>Abre Rust y conéctate</h3>
+              <p>Busca <strong>"TrustMe"</strong> en la pestaña <strong>Modificados</strong>, con los filtros de wipe en <strong>"Bisemanal"</strong> y región <strong>"Norteamérica"</strong>. O conéctate directo:</p>
+              <a class="btn-tm btn-neon mb-2" href="steam://connect/45.126.211.33:28015">
+                <i class="bi bi-play-fill" aria-hidden="true"></i> Conectar
+              </a>
+              <div class="caja-copiar">
+                <span class="etiqueta">IP</span>
+                <span class="valor">45.126.211.33:28015</span>
+                <button class="btn-icono" type="button" data-copiar="45.126.211.33:28015">
+                  <i class="bi bi-copy" aria-hidden="true"></i> Copiar IP
+                </button>
+              </div>
+              <div class="caja-copiar">
+                <span class="etiqueta">F1</span>
+                <span class="valor">client.connect 45.126.211.33:28015</span>
+                <button class="btn-icono" type="button" data-copiar="client.connect 45.126.211.33:28015">
+                  <i class="bi bi-copy" aria-hidden="true"></i> Copiar comando
+                </button>
+              </div>
+              <p class="nota-reloj mt-2">El comando se pega en la consola de Rust (tecla F1).</p>
+            </div>
+          </li>
+          <!-- Paso 3 -->
+          <li class="tarjeta paso revelar">
+            <span class="paso-numero">3</span>
+            <div>
+              <h3>Verifica tu cuenta</h3>
+              <p class="mb-0">Escribe <code>/auth</code> en el chat del juego, copia el código y pégalo en el canal <strong>#verificacion</strong> del Discord.</p>
+            </div>
+          </li>
+          <!-- Paso 4 -->
+          <li class="tarjeta paso revelar">
+            <span class="paso-numero">4</span>
+            <div>
+              <h3>Lee las reglas y ¡a jugar!</h3>
+              <p class="mb-0">Escribe <code>/info</code> para ver las reglas y la info del servidor. Nos vemos en la isla.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ========== DISCORD ========== -->
+    <section class="seccion pt-0" id="discord" aria-labelledby="titulo-discord">
+      <div class="container">
+        <div class="bloque-discord revelar">
+          <i class="bi bi-discord icono-discord-grande" aria-hidden="true"></i>
+          <span class="etiqueta-seccion">Comunidad</span>
+          <h2 class="titulo-seccion" id="titulo-discord">Todo pasa en el Discord</h2>
+          <p class="intro-seccion mb-0">Unirte es obligatorio para jugar. Esto es lo que vas a encontrar:</p>
+          <ul class="lista-discord">
+            <li><i class="bi bi-book" aria-hidden="true"></i> Reglas completas y sanciones</li>
+            <li><i class="bi bi-megaphone" aria-hidden="true"></i> Anuncios de wipes y cambios</li>
+            <li><i class="bi bi-stars" aria-hidden="true"></i> Eventos</li>
+            <li><i class="bi bi-life-preserver" aria-hidden="true"></i> Soporte y reportes</li>
+            <li><i class="bi bi-person-plus" aria-hidden="true"></i> #reclutamiento para buscar equipo</li>
+            <li><i class="bi bi-trophy" aria-hidden="true"></i> Ranking y Salón de la Fama</li>
+          </ul>
+          <a class="btn-tm btn-tm-lg btn-discord position-relative" href="https://discord.gg/Yd8arZXkwJ" target="_blank" rel="noopener">
+            <i class="bi bi-discord" aria-hidden="true"></i> Unirse al Discord
+          </a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ========== FOOTER ========== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-lg-5">
+          <a class="footer-marca" href="#inicio">
+            <img src="img/logo.png" alt="" width="48" height="48" loading="lazy">
+            TrustMe
+          </a>
+          <p class="mb-2">Rust en español para los que trabajan o estudian.</p>
+          <p class="mono small mb-0">45.126.211.33:28015</p>
+        </div>
+        <div class="col-6 col-lg-3">
+          <h4>Enlaces</h4>
+          <ul>
+            <li><a href="#servidor">Servidor</a></li>
+            <li><a href="#reglas">Reglas</a></li>
+            <li><a href="#comandos">Comandos</a></li>
+            <li><a href="#unirse">Cómo unirse</a></li>
+            <li><a href="donar.html">Donar</a></li>
+          </ul>
+        </div>
+        <div class="col-6 col-lg-4">
+          <h4>Comunidad</h4>
+          <ul>
+            <li><a href="https://discord.gg/Yd8arZXkwJ" target="_blank" rel="noopener"><i class="bi bi-discord" aria-hidden="true"></i> Discord</a></li>
+            <!-- Perfil de Gravatar (en construcción). Para quitarlo, borra este <li>. -->
+            <li><a href="https://diezai.link" target="_blank" rel="noopener"><i class="bi bi-link-45deg" aria-hidden="true"></i> diezai.link</a><span class="etiqueta-construccion">en construcción</span></li>
+            <!-- REDES SOCIALES: todavía no tenemos. Cuando existan, descomenta y pon los links:
+            <li><a href="https://instagram.com/TU_USUARIO" target="_blank" rel="noopener"><i class="bi bi-instagram" aria-hidden="true"></i> Instagram</a></li>
+            <li><a href="https://tiktok.com/@TU_USUARIO" target="_blank" rel="noopener"><i class="bi bi-tiktok" aria-hidden="true"></i> TikTok</a></li>
+            <li><a href="https://youtube.com/@TU_CANAL" target="_blank" rel="noopener"><i class="bi bi-youtube" aria-hidden="true"></i> YouTube</a></li>
+            -->
+          </ul>
+        </div>
+      </div>
+      <div class="footer-pie">
+        <p>TrustMe © 2026 · No afiliado a Facepunch Studios.</p>
+        <a class="enlace-staff" href="staff.html">Staff</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Botón volver arriba -->
+  <button class="volver-arriba" id="volver-arriba" type="button" aria-label="Volver arriba">
+    <i class="bi bi-arrow-up" aria-hidden="true"></i>
+  </button>
+
+  <!-- Aviso "¡Copiado!" -->
+  <div class="toast-tm" id="toast" role="status" aria-live="polite">
+    <i class="bi bi-check-circle-fill" aria-hidden="true"></i><span id="toast-texto">¡Copiado!</span>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

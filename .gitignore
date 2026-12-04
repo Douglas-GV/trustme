@@ -1,0 +1,7 @@
+# Contenido privado del staff (texto plano y herramienta de cifrado)
+privado/
+
+# Archivos del editor y del sistema
+.vscode/
+Thumbs.db
+.DS_Store

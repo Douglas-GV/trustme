@@ -1,0 +1,346 @@
+/* =========================================================
+   TrustMe · JavaScript principal
+   Navegación, animaciones, copiar, contadores y horarios.
+   ========================================================= */
+
+(function () {
+  "use strict";
+
+  /* ---------- Configuración de horarios ---------- */
+  // Costa Rica es UTC−6 todo el año (sin horario de verano)
+  var DESFASE_CR_MS = -6 * 60 * 60 * 1000;
+  // Hora de referencia del wipe en CR (aprox., depende de Facepunch)
+  var HORA_WIPE_CR = 18;
+
+  var DIAS = ["domingo", "lunes", "martes", "miércoles", "jueves", "viernes", "sábado"];
+  var MESES = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio",
+    "agosto", "septiembre", "octubre", "noviembre", "diciembre"];
+
+  var reducirMovimiento = window.matchMedia &&
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* =========================================================
+     LÓGICA DE FECHAS (siempre en hora de Costa Rica)
+     Truco: se suma el desfase de CR al instante real y se leen
+     los campos con getUTC*(). Así no importa la zona del visitante.
+     ========================================================= */
+
+  // Devuelve un Date cuyos campos UTC son la hora "de reloj" en CR
+  function ahoraEnCR(ms) {
+    var instante = typeof ms === "number" ? ms : Date.now();
+    return new Date(instante + DESFASE_CR_MS);
+  }
+
+  // Convierte una fecha/hora de CR (año, mes 0-11, día, hora) al instante real en ms.
+  // Date.UTC acepta días o meses fuera de rango y los ajusta solo (ej. día 35).
+  function crAInstante(anio, mes, dia, hora, minuto) {
+    return Date.UTC(anio, mes, dia, hora || 0, minuto || 0) - DESFASE_CR_MS;
+  }
+
+  // Estado de las raids: abiertas de sábado 00:00 a lunes 00:00 (CR)
+  function estadoRaids(ms) {
+    var cr = ahoraEnCR(ms);
+    var diaSemana = cr.getUTCDay(); // 0 = domingo, 6 = sábado
+    var anio = cr.getUTCFullYear();
+    var mes = cr.getUTCMonth();
+    var dia = cr.getUTCDate();
+    var abiertas = diaSemana === 6 || diaSemana === 0;
+    var cambio;
+
+    if (abiertas) {
+      // Se cierran el lunes a las 00:00
+      var diasHastaLunes = diaSemana === 6 ? 2 : 1;
+      cambio = crAInstante(anio, mes, dia + diasHastaLunes);
+    } else {
+      // Se abren el sábado a las 00:00
+      cambio = crAInstante(anio, mes, dia + (6 - diaSemana));
+    }
+
+    return { abiertas: abiertas, cambioEn: cambio };
+  }
+
+  // Día del mes del primer jueves (mes 0-11)
+  function primerJueves(anio, mes) {
+    var diaSemana = new Date(Date.UTC(anio, mes, 1)).getUTCDay();
+    return 1 + ((4 - diaSemana + 7) % 7);
+  }
+
+  // Los dos wipes de un mes: primer jueves (forzado) y +14 días
+  function wipesDelMes(anio, mes) {
+    var jueves = primerJueves(anio, mes);
+    return [
+      crAInstante(anio, mes, jueves, HORA_WIPE_CR),
+      crAInstante(anio, mes, jueves + 14, HORA_WIPE_CR)
+    ];
+  }
+
+  // Próximo wipe a partir de ahora (instante real en ms)
+  function proximoWipe(ms) {
+    var ahora = typeof ms === "number" ? ms : Date.now();
+    var cr = ahoraEnCR(ahora);
+    var anio = cr.getUTCFullYear();
+    var mes = cr.getUTCMonth();
+
+    // Revisa este mes y los dos siguientes por seguridad
+    for (var i = 0; i < 3; i++) {
+      var fecha = new Date(Date.UTC(anio, mes + i, 1));
+      var wipes = wipesDelMes(fecha.getUTCFullYear(), fecha.getUTCMonth());
+      for (var j = 0; j < wipes.length; j++) {
+        if (wipes[j] > ahora) return wipes[j];
+      }
+    }
+    return null;
+  }
+
+  // Fecha larga en español, en hora CR: "jueves 17 de diciembre"
+  function fechaLargaCR(ms) {
+    var cr = ahoraEnCR(ms);
+    return DIAS[cr.getUTCDay()] + " " + cr.getUTCDate() + " de " + MESES[cr.getUTCMonth()];
+  }
+
+  // Separa milisegundos en días, horas, minutos y segundos
+  function partesTiempo(msRestantes) {
+    var total = Math.max(0, Math.floor(msRestantes / 1000));
+    return {
+      d: Math.floor(total / 86400),
+      h: Math.floor((total % 86400) / 3600),
+      m: Math.floor((total % 3600) / 60),
+      s: total % 60
+    };
+  }
+
+  // Expone las funciones para probarlas desde la consola del navegador
+  window.TrustMeHorarios = {
+    ahoraEnCR: ahoraEnCR,
+    estadoRaids: estadoRaids,
+    proximoWipe: proximoWipe,
+    wipesDelMes: wipesDelMes,
+    fechaLargaCR: fechaLargaCR
+  };
+
+  // Si no hay DOM (por ejemplo, pruebas en Node), no seguir
+  if (typeof document === "undefined" || !document.querySelector) return;
+
+  document.documentElement.classList.remove("no-js");
+
+  /* ---------- Contadores en vivo de raids y wipe ---------- */
+  function pintarContador(contenedor, msRestantes) {
+    if (!contenedor) return;
+    var partes = partesTiempo(msRestantes);
+    contenedor.querySelectorAll("[data-unidad]").forEach(function (el) {
+      var valor = partes[el.getAttribute("data-unidad")];
+      el.textContent = el.getAttribute("data-unidad") === "d" ? valor : String(valor).padStart(2, "0");
+    });
+  }
+
+  function actualizarHorarios() {
+    var ahora = Date.now();
+
+    // Raids
+    var tarjetaRaids = document.getElementById("tarjeta-raids");
+    if (tarjetaRaids) {
+      var raids = estadoRaids(ahora);
+      tarjetaRaids.classList.toggle("raids-on", raids.abiertas);
+      document.getElementById("estado-raids").textContent = raids.abiertas ? "RAIDS ON" : "RAIDS OFF";
+      document.getElementById("texto-raids").textContent = raids.abiertas ? "Se cierran en" : "Se abren en";
+      pintarContador(document.getElementById("contador-raids"), raids.cambioEn - ahora);
+    }
+
+    // Wipe
+    var fechaWipe = document.getElementById("fecha-wipe");
+    if (fechaWipe) {
+      var wipe = proximoWipe(ahora);
+      var texto = fechaLargaCR(wipe);
+      fechaWipe.textContent = texto.charAt(0).toUpperCase() + texto.slice(1);
+      pintarContador(document.getElementById("contador-wipe"), wipe - ahora);
+    }
+  }
+
+  if (document.getElementById("tarjeta-raids") || document.getElementById("fecha-wipe")) {
+    actualizarHorarios();
+    setInterval(actualizarHorarios, 1000);
+  }
+
+  /* ---------- Navbar: sólida al bajar ---------- */
+  var navbar = document.getElementById("navbar");
+  var botonArriba = document.getElementById("volver-arriba");
+
+  function alHacerScroll() {
+    var y = window.scrollY || window.pageYOffset;
+    if (navbar) navbar.classList.toggle("navbar-solida", y > 40);
+    if (botonArriba) botonArriba.classList.toggle("visible", y > 600);
+  }
+
+  window.addEventListener("scroll", alHacerScroll, { passive: true });
+  alHacerScroll();
+
+  // Fondo sólido mientras el menú móvil está abierto
+  var menu = document.getElementById("menu");
+  if (menu && navbar) {
+    menu.addEventListener("show.bs.collapse", function () { navbar.classList.add("navbar-abierta"); });
+    menu.addEventListener("hidden.bs.collapse", function () { navbar.classList.remove("navbar-abierta"); });
+
+    // Cerrar el menú móvil al tocar un enlace interno
+    menu.querySelectorAll('a[href^="#"]').forEach(function (enlace) {
+      enlace.addEventListener("click", function () {
+        if (menu.classList.contains("show") && window.bootstrap) {
+          window.bootstrap.Collapse.getOrCreateInstance(menu).hide();
+        }
+      });
+    });
+  }
+
+  /* ---------- Volver arriba ---------- */
+  if (botonArriba) {
+    botonArriba.addEventListener("click", function () {
+      window.scrollTo({ top: 0, behavior: reducirMovimiento ? "auto" : "smooth" });
+    });
+  }
+
+  /* ---------- Enlace activo según la sección visible ---------- */
+  var enlacesNav = document.querySelectorAll('.navbar-trustme .nav-link[href^="#"]');
+  if ("IntersectionObserver" in window && enlacesNav.length) {
+    var observadorSecciones = new IntersectionObserver(function (entradas) {
+      entradas.forEach(function (entrada) {
+        if (!entrada.isIntersecting) return;
+        var id = entrada.target.id;
+        enlacesNav.forEach(function (enlace) {
+          var activo = enlace.getAttribute("href") === "#" + id;
+          enlace.classList.toggle("active", activo);
+          if (activo) enlace.setAttribute("aria-current", "true");
+          else enlace.removeAttribute("aria-current");
+        });
+      });
+    }, { rootMargin: "-45% 0px -50% 0px" });
+
+    enlacesNav.forEach(function (enlace) {
+      var seccion = document.querySelector(enlace.getAttribute("href"));
+      if (seccion) observadorSecciones.observe(seccion);
+    });
+  }
+
+  /* ---------- Aparición suave al hacer scroll ---------- */
+  var elementosRevelar = document.querySelectorAll(".revelar");
+  if (reducirMovimiento || !("IntersectionObserver" in window)) {
+    elementosRevelar.forEach(function (el) { el.classList.add("visible"); });
+  } else {
+    var observadorRevelar = new IntersectionObserver(function (entradas, obs) {
+      entradas.forEach(function (entrada) {
+        if (entrada.isIntersecting) {
+          entrada.target.classList.add("visible");
+          obs.unobserve(entrada.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
+    elementosRevelar.forEach(function (el) { observadorRevelar.observe(el); });
+  }
+
+  /* ---------- Contadores animados (cifras del resumen) ---------- */
+  function animarNumero(el) {
+    var destino = parseInt(el.getAttribute("data-contar"), 10);
+    if (isNaN(destino) || reducirMovimiento) {
+      el.textContent = destino;
+      return;
+    }
+    var duracion = 1200;
+    var inicio = null;
+    function paso(t) {
+      if (!inicio) inicio = t;
+      var avance = Math.min((t - inicio) / duracion, 1);
+      var suavizado = 1 - Math.pow(1 - avance, 3); // ease-out
+      el.textContent = Math.round(destino * suavizado);
+      if (avance < 1) requestAnimationFrame(paso);
+    }
+    el.textContent = "0";
+    requestAnimationFrame(paso);
+  }
+
+  var numeros = document.querySelectorAll("[data-contar]");
+  if ("IntersectionObserver" in window && numeros.length) {
+    var observadorNumeros = new IntersectionObserver(function (entradas, obs) {
+      entradas.forEach(function (entrada) {
+        if (entrada.isIntersecting) {
+          animarNumero(entrada.target);
+          obs.unobserve(entrada.target);
+        }
+      });
+    }, { threshold: 0.6 });
+    numeros.forEach(function (el) { observadorNumeros.observe(el); });
+  }
+
+  /* ---------- Copiar al portapapeles + aviso ---------- */
+  var toast = document.getElementById("toast");
+  var toastTexto = document.getElementById("toast-texto");
+  var temporizadorToast = null;
+
+  function mostrarToast(mensaje) {
+    if (!toast) return;
+    if (toastTexto) toastTexto.textContent = mensaje;
+    toast.classList.add("visible");
+    clearTimeout(temporizadorToast);
+    temporizadorToast = setTimeout(function () { toast.classList.remove("visible"); }, 1800);
+  }
+
+  // Método de respaldo para navegadores viejos o sin HTTPS
+  function copiarRespaldo(texto) {
+    var area = document.createElement("textarea");
+    area.value = texto;
+    area.setAttribute("readonly", "");
+    area.style.position = "fixed";
+    area.style.opacity = "0";
+    document.body.appendChild(area);
+    area.select();
+    var ok = false;
+    try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+    document.body.removeChild(area);
+    return ok;
+  }
+
+  function copiarTexto(texto) {
+    if (navigator.clipboard && window.isSecureContext) {
+      return navigator.clipboard.writeText(texto).then(
+        function () { return true; },
+        function () { return copiarRespaldo(texto); }
+      );
+    }
+    return Promise.resolve(copiarRespaldo(texto));
+  }
+
+  // Disponible para otras páginas (staff.js)
+  window.TrustMeCopiar = function (texto) {
+    return copiarTexto(texto).then(function (ok) {
+      mostrarToast(ok ? "¡Copiado!" : "No se pudo copiar");
+      return ok;
+    });
+  };
+
+  // Cualquier elemento con data-copiar copia su valor al hacer clic
+  document.addEventListener("click", function (evento) {
+    var boton = evento.target.closest("[data-copiar]");
+    if (!boton) return;
+    window.TrustMeCopiar(boton.getAttribute("data-copiar"));
+  });
+
+  /* ---------- Buscador de comandos ---------- */
+  var buscador = document.getElementById("buscar-comando");
+  var lista = document.getElementById("lista-comandos");
+  var sinResultados = document.getElementById("sin-resultados");
+
+  // Quita tildes y pasa a minúsculas para comparar
+  function normalizar(texto) {
+    return texto.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
+  }
+
+  if (buscador && lista) {
+    buscador.addEventListener("input", function () {
+      var consulta = normalizar(buscador.value.trim());
+      var visibles = 0;
+      Array.prototype.forEach.call(lista.children, function (col) {
+        var coincide = normalizar(col.textContent).indexOf(consulta) !== -1;
+        col.hidden = !coincide;
+        if (coincide) visibles++;
+      });
+      if (sinResultados) sinResultados.classList.toggle("visible", visibles === 0);
+    });
+  }
+})();

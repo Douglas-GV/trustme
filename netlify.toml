@@ -1,0 +1,43 @@
+# Configuración de Netlify para TrustMe (sitio estático, sin build)
+
+[build]
+  publish = "."
+  command = ""
+
+# Cabeceras de seguridad básicas para todas las páginas
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "DENY"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+
+# Caché para imágenes (7 días)
+[[headers]]
+  for = "/img/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
+
+# Caché para CSS y JS (1 día; si cambias algo, se actualiza al día siguiente como máximo)
+[[headers]]
+  for = "/css/*"
+  [headers.values]
+    Cache-Control = "public, max-age=86400"
+
+[[headers]]
+  for = "/js/*"
+  [headers.values]
+    Cache-Control = "public, max-age=86400"
+
+# El staff nunca se guarda en caché ni se indexa
+[[headers]]
+  for = "/staff.html"
+  [headers.values]
+    Cache-Control = "no-store"
+    X-Robots-Tag = "noindex, nofollow"
+
+# Página de error: cualquier ruta que no exista muestra 404.html
+[[redirects]]
+  from = "/*"
+  to = "/404.html"
+  status = 404

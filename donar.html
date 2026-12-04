@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="es" class="no-js">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- SEO -->
+  <title>Donar | TrustMe · Servidor de Rust</title>
+  <meta name="description" content="Apoya al servidor de Rust TrustMe. Donaciones próximamente: ayudarán a pagar el hosting y mejorar el servidor.">
+  <meta name="theme-color" content="#0b0c0f">
+
+  <!-- Open Graph (TODO: reemplaza "https://TU-SITIO.netlify.app" por tu dirección real) -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_LA">
+  <meta property="og:site_name" content="TrustMe">
+  <meta property="og:title" content="Donar | TrustMe">
+  <meta property="og:description" content="Donaciones próximamente. Ayudarán a pagar el hosting y mejorar el servidor.">
+  <meta property="og:url" content="https://TU-SITIO.netlify.app/donar.html">
+  <meta property="og:image" content="https://TU-SITIO.netlify.app/img/header.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://TU-SITIO.netlify.app/img/header.png">
+
+  <link rel="icon" type="image/png" href="img/favicon.png">
+  <link rel="apple-touch-icon" href="img/logo.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="css/style.css" rel="stylesheet">
+</head>
+<body data-bs-theme="dark">
+
+  <a class="saltar-contenido" href="#contenido">Saltar al contenido</a>
+
+  <!-- ========== NAVBAR ========== -->
+  <header>
+    <nav class="navbar navbar-expand-xl navbar-trustme fixed-top" id="navbar" aria-label="Navegación principal">
+      <div class="container">
+        <a class="navbar-brand" href="index.html">
+          <img src="img/logo.png" alt="" width="40" height="40">
+          TrustMe
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu" aria-controls="menu" aria-expanded="false" aria-label="Abrir menú">
+          <i class="bi bi-list" aria-hidden="true"></i>
+        </button>
+        <div class="collapse navbar-collapse" id="menu">
+          <ul class="navbar-nav ms-auto align-items-xl-center">
+            <li class="nav-item"><a class="nav-link" href="index.html#inicio">Inicio</a></li>
+            <li class="nav-item"><a class="nav-link" href="index.html#servidor">Servidor</a></li>
+            <li class="nav-item"><a class="nav-link" href="index.html#mods">Mods</a></li>
+            <li class="nav-item"><a class="nav-link" href="index.html#horarios">Raids y wipes</a></li>
+            <li class="nav-item"><a class="nav-link" href="index.html#reglas">Reglas</a></li>
+            <li class="nav-item"><a class="nav-link" href="index.html#comandos">Comandos</a></li>
+            <li class="nav-item"><a class="nav-link" href="index.html#unirse">Unirse</a></li>
+            <li class="nav-item"><a class="nav-link active" href="donar.html" aria-current="page">Donar</a></li>
+            <li class="nav-item ms-xl-2 mt-2 mt-xl-0">
+              <a class="btn-tm btn-tm-sm btn-discord" href="https://discord.gg/Yd8arZXkwJ" target="_blank" rel="noopener">
+                <i class="bi bi-discord" aria-hidden="true"></i> Discord
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main id="contenido" class="pagina-simple">
+    <div class="container">
+
+      <!-- Encabezado -->
+      <div class="text-center revelar">
+        <span class="badge-proximamente mb-3">Próximamente</span>
+        <h1 class="titulo-seccion">Donaciones: <span class="texto-neon">próximamente</span></h1>
+        <p class="intro-seccion">
+          Todavía no tenemos métodos de donación activos. Cuando estén listos, tu apoyo nos ayudará
+          a pagar el hosting y a seguir mejorando el servidor.
+        </p>
+      </div>
+
+      <!-- Métodos de pago (desactivados hasta tener cuenta) -->
+      <div class="row g-3 g-md-4 justify-content-center">
+
+        <!-- PayPal -->
+        <div class="col-sm-6 col-lg-4 revelar">
+          <div class="tarjeta tarjeta-pago">
+            <span class="icono-tarjeta"><i class="bi bi-paypal" aria-hidden="true"></i></span>
+            <h2 class="h3">PayPal</h2>
+            <p>Pagos con tarjeta o saldo de PayPal.</p>
+            <!-- TODO: cuando tengas cuenta, cambia el <span> por:
+                 <a class="btn-tm btn-neon" href="https://paypal.me/TU_USUARIO" target="_blank" rel="noopener">Donar con PayPal</a> -->
+            <span class="badge-proximamente">Próximamente</span>
+          </div>
+        </div>
+
+        <!-- Ko-fi -->
+        <div class="col-sm-6 col-lg-4 revelar" style="--retraso: .08s">
+          <div class="tarjeta tarjeta-pago">
+            <span class="icono-tarjeta"><i class="bi bi-cup-hot" aria-hidden="true"></i></span>
+            <h2 class="h3">Ko-fi</h2>
+            <p>Apoyos pequeños, rápido y sin complicaciones.</p>
+            <!-- TODO: cuando tengas cuenta, cambia el <span> por:
+                 <a class="btn-tm btn-neon" href="https://ko-fi.com/TU_USUARIO" target="_blank" rel="noopener">Donar en Ko-fi</a> -->
+            <span class="badge-proximamente">Próximamente</span>
+          </div>
+        </div>
+
+        <!-- SINPE Móvil -->
+        <div class="col-sm-6 col-lg-4 revelar" style="--retraso: .16s">
+          <div class="tarjeta tarjeta-pago">
+            <span class="icono-tarjeta"><i class="bi bi-phone" aria-hidden="true"></i></span>
+            <h2 class="h3">SINPE Móvil</h2>
+            <p>Para jugadores de Costa Rica.</p>
+            <!-- TODO: cuando lo actives, pon aquí el número y el nombre del titular. Ejemplo:
+                 <p class="mono">8888-8888 · Nombre Apellido</p>
+                 <button class="btn-tm btn-neon" type="button" data-copiar="88888888">Copiar número</button> -->
+            <span class="badge-proximamente">Próximamente</span>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- TODO: revisar esta nota antes de activar las donaciones (reglas de monetización de Facepunch). -->
+      <div class="nota-donar revelar">
+        <i class="bi bi-shield-check" aria-hidden="true"></i>
+        <p>
+          <strong>Las donaciones no dan ventajas de juego.</strong> Son voluntarias y se usan solo para
+          mantener el servidor, respetando las reglas de monetización de Facepunch Studios.
+        </p>
+      </div>
+
+      <div class="text-center mt-5 revelar">
+        <a class="btn-tm btn-contorno" href="index.html"><i class="bi bi-arrow-left" aria-hidden="true"></i> Volver al inicio</a>
+      </div>
+    </div>
+  </main>
+
+  <!-- ========== FOOTER ========== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-lg-5">
+          <a class="footer-marca" href="index.html">
+            <img src="img/logo.png" alt="" width="48" height="48" loading="lazy">
+            TrustMe
+          </a>
+          <p class="mb-2">Rust en español para los que trabajan o estudian.</p>
+          <p class="mono small mb-0">45.126.211.33:28015</p>
+        </div>
+        <div class="col-6 col-lg-3">
+          <h4>Enlaces</h4>
+          <ul>
+            <li><a href="index.html#servidor">Servidor</a></li>
+            <li><a href="index.html#reglas">Reglas</a></li>
+            <li><a href="index.html#comandos">Comandos</a></li>
+            <li><a href="index.html#unirse">Cómo unirse</a></li>
+            <li><a href="donar.html">Donar</a></li>
+          </ul>
+        </div>
+        <div class="col-6 col-lg-4">
+          <h4>Comunidad</h4>
+          <ul>
+            <li><a href="https://discord.gg/Yd8arZXkwJ" target="_blank" rel="noopener"><i class="bi bi-discord" aria-hidden="true"></i> Discord</a></li>
+            <!-- Perfil de Gravatar (en construcción). Para quitarlo, borra este <li>. -->
+            <li><a href="https://diezai.link" target="_blank" rel="noopener"><i class="bi bi-link-45deg" aria-hidden="true"></i> diezai.link</a><span class="etiqueta-construccion">en construcción</span></li>
+            <!-- REDES SOCIALES: todavía no tenemos (ver index.html para el bloque comentado). -->
+          </ul>
+        </div>
+      </div>
+      <div class="footer-pie">
+        <p>TrustMe © 2026 · No afiliado a Facepunch Studios.</p>
+        <a class="enlace-staff" href="staff.html">Staff</a>
+      </div>
+    </div>
+  </footer>
+
+  <button class="volver-arriba" id="volver-arriba" type="button" aria-label="Volver arriba">
+    <i class="bi bi-arrow-up" aria-hidden="true"></i>
+  </button>
+
+  <div class="toast-tm" id="toast" role="status" aria-live="polite">
+    <i class="bi bi-check-circle-fill" aria-hidden="true"></i><span id="toast-texto">¡Copiado!</span>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

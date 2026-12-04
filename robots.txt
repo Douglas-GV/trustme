@@ -1,0 +1,3 @@
+# Permitir todo menos el apartado del staff
+User-agent: *
+Disallow: /staff.html
