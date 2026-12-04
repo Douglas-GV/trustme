@@ -1463,6 +1463,15 @@ code {
   transform: none;
 }
 
+/* Retrasos escalonados (en clases para no usar estilos inline) */
+.retraso-05 { --retraso: 0.05s; }
+.retraso-08 { --retraso: 0.08s; }
+.retraso-10 { --retraso: 0.1s; }
+.retraso-15 { --retraso: 0.15s; }
+.retraso-16 { --retraso: 0.16s; }
+.retraso-24 { --retraso: 0.24s; }
+.retraso-32 { --retraso: 0.32s; }
+
 /* Sin JavaScript: mostrar todo */
 .no-js .revelar {
   opacity: 1;

@@ -8,7 +8,11 @@
 (function () {
   "use strict";
 
-  var CLAVE_SESION = "trustme-staff-clave";
+  // En sessionStorage se guarda la CLAVE DERIVADA, nunca la contraseña
+  var CLAVE_SESION = "trustme-staff-sesion";
+
+  // Borra la versión anterior, que guardaba la contraseña en texto plano
+  try { sessionStorage.removeItem("trustme-staff-clave"); } catch (e) { /* sin sessionStorage */ }
 
   var formulario = document.getElementById("form-staff");
   var campoClave = document.getElementById("clave-staff");
@@ -28,34 +32,47 @@
     return bytes;
   }
 
-  function leerSesion() {
-    try { return sessionStorage.getItem(CLAVE_SESION); } catch (e) { return null; }
+  function bytesABase64(bytes) {
+    var binario = "";
+    for (var i = 0; i < bytes.length; i++) binario += String.fromCharCode(bytes[i]);
+    return btoa(binario);
   }
 
-  function guardarSesion(valor) {
+  var datos = JSON.parse(bloqueCifrado.textContent);
+
+  // La sesión guarda la clave derivada junto con la sal del bloque:
+  // si el bloque cambia (nueva contraseña), la sesión vieja deja de valer.
+  function leerSesion() {
     try {
-      if (valor) sessionStorage.setItem(CLAVE_SESION, valor);
+      var sesion = JSON.parse(sessionStorage.getItem(CLAVE_SESION));
+      return sesion && sesion.salt === datos.salt ? base64ABytes(sesion.k) : null;
+    } catch (e) { return null; }
+  }
+
+  function guardarSesion(claveBytes) {
+    try {
+      if (claveBytes) sessionStorage.setItem(CLAVE_SESION, JSON.stringify({ salt: datos.salt, k: bytesABase64(claveBytes) }));
       else sessionStorage.removeItem(CLAVE_SESION);
     } catch (e) { /* sin sessionStorage: no pasa nada */ }
   }
 
   /* ---------- Descifrar ---------- */
-  // Deriva la clave con PBKDF2 y descifra con AES-GCM. Si la contraseña
-  // es incorrecta, AES-GCM falla al verificar y la promesa se rechaza.
-  function descifrar(contrasena) {
-    var datos = JSON.parse(bloqueCifrado.textContent);
-    var codificador = new TextEncoder();
-
-    return crypto.subtle.importKey("raw", codificador.encode(contrasena), "PBKDF2", false, ["deriveKey"])
+  // 1) PBKDF2-SHA256 convierte la contraseña en 256 bits de clave (lento a propósito)
+  function derivarClave(contrasena) {
+    return crypto.subtle.importKey("raw", new TextEncoder().encode(contrasena), "PBKDF2", false, ["deriveBits"])
       .then(function (claveBase) {
-        return crypto.subtle.deriveKey(
+        return crypto.subtle.deriveBits(
           { name: "PBKDF2", salt: base64ABytes(datos.salt), iterations: datos.iter, hash: "SHA-256" },
           claveBase,
-          { name: "AES-GCM", length: 256 },
-          false,
-          ["decrypt"]
+          256
         );
       })
+      .then(function (bits) { return new Uint8Array(bits); });
+  }
+
+  // 2) AES-GCM descifra. Si la clave es incorrecta, falla al verificar y la promesa se rechaza.
+  function descifrarConClave(claveBytes) {
+    return crypto.subtle.importKey("raw", claveBytes, "AES-GCM", false, ["decrypt"])
       .then(function (clave) {
         return crypto.subtle.decrypt({ name: "AES-GCM", iv: base64ABytes(datos.iv) }, clave, base64ABytes(datos.data));
       })
@@ -132,9 +149,14 @@
       return;
     }
     mensaje.textContent = "Descifrando…";
-    descifrar(contrasena).then(function (html) {
+    var claveBytes;
+    derivarClave(contrasena).then(function (k) {
+      claveBytes = k;
+      return descifrarConClave(k);
+    }).then(function (html) {
       mensaje.textContent = "";
-      guardarSesion(recordar.checked ? contrasena : null);
+      campoClave.value = ""; // no dejar la contraseña en la página
+      guardarSesion(recordar.checked ? claveBytes : null);
       mostrarContenido(html);
     }).catch(function () {
       mostrarError("Contraseña incorrecta");
@@ -150,6 +172,6 @@
   var guardada = leerSesion();
   if (guardada) {
     recordar.checked = true;
-    descifrar(guardada).then(mostrarContenido).catch(function () { guardarSesion(null); });
+    descifrarConClave(guardada).then(mostrarContenido).catch(function () { guardarSesion(null); });
   }
 })();
