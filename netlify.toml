@@ -12,22 +12,22 @@
     X-Content-Type-Options = "nosniff"
     Referrer-Policy = "strict-origin-when-cross-origin"
 
-# Caché para imágenes (7 días)
+# Caché para imágenes: el navegador pregunta a Netlify si cambiaron (respuesta rápida si no)
 [[headers]]
   for = "/img/*"
   [headers.values]
-    Cache-Control = "public, max-age=604800"
+    Cache-Control = "public, max-age=0, must-revalidate"
 
-# Caché para CSS y JS (1 día; si cambias algo, se actualiza al día siguiente como máximo)
+# Caché para CSS y JS: siempre se revisa si hay versión nueva, así los cambios se ven al instante
 [[headers]]
   for = "/css/*"
   [headers.values]
-    Cache-Control = "public, max-age=86400"
+    Cache-Control = "public, max-age=0, must-revalidate"
 
 [[headers]]
   for = "/js/*"
   [headers.values]
-    Cache-Control = "public, max-age=86400"
+    Cache-Control = "public, max-age=0, must-revalidate"
 
 # El staff nunca se guarda en caché ni se indexa
 [[headers]]
