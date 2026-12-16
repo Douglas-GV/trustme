@@ -343,4 +343,144 @@
       if (sinResultados) sinResultados.classList.toggle("visible", visibles === 0);
     });
   }
+
+  /* ---------- Reglas: acordeón, buscador y links a cada regla ---------- */
+  var contenedorReglas = document.getElementById("categorias-reglas");
+  if (contenedorReglas) {
+    var categorias = Array.prototype.slice.call(contenedorReglas.querySelectorAll(".categoria-regla"));
+    var botonAlternar = document.getElementById("alternar-reglas");
+    var buscadorReglas = document.getElementById("buscar-regla");
+    var sinReglas = document.getElementById("sin-reglas");
+    var estadoBusqueda = document.getElementById("estado-busqueda-reglas");
+    var abiertasAntesDeBuscar = null; // para volver al estado anterior al borrar la búsqueda
+
+    var abrirCategoria = function (categoria, abrir) {
+      categoria.classList.toggle("abierta", abrir);
+      categoria.querySelector(".categoria-boton").setAttribute("aria-expanded", abrir ? "true" : "false");
+    };
+
+    var actualizarBotonAlternar = function () {
+      if (!botonAlternar) return;
+      var visibles = categorias.filter(function (c) { return !c.hidden; });
+      var todasAbiertas = visibles.length > 0 && visibles.every(function (c) { return c.classList.contains("abierta"); });
+      botonAlternar.querySelector("span").textContent = todasAbiertas ? "Cerrar todas" : "Abrir todas";
+      botonAlternar.querySelector("i").className = "bi " + (todasAbiertas ? "bi-arrows-collapse" : "bi-arrows-expand");
+      botonAlternar.setAttribute("aria-label", (todasAbiertas ? "Cerrar" : "Abrir") + " todas las categorías de reglas");
+      botonAlternar.setAttribute("data-todas-abiertas", todasAbiertas ? "1" : "0");
+    };
+
+    // Cada categoría se abre o cierra sola (se pueden tener varias abiertas)
+    categorias.forEach(function (categoria) {
+      categoria.querySelector(".categoria-boton").addEventListener("click", function () {
+        abrirCategoria(categoria, !categoria.classList.contains("abierta"));
+        actualizarBotonAlternar();
+      });
+    });
+
+    if (botonAlternar) {
+      botonAlternar.addEventListener("click", function () {
+        var abrir = botonAlternar.getAttribute("data-todas-abiertas") !== "1";
+        categorias.forEach(function (c) { if (!c.hidden) abrirCategoria(c, abrir); });
+        actualizarBotonAlternar();
+      });
+    }
+
+    // Buscador: filtra por título y texto, y abre las categorías con coincidencias
+    var filtrarReglas = function () {
+      var consulta = normalizar(buscadorReglas.value.trim());
+      if (consulta && abiertasAntesDeBuscar === null) {
+        abiertasAntesDeBuscar = categorias.map(function (c) { return c.classList.contains("abierta"); });
+      }
+      var total = 0;
+      categorias.forEach(function (categoria) {
+        var coincideCategoria = consulta &&
+          normalizar(categoria.querySelector(".categoria-titulo").textContent).indexOf(consulta) !== -1;
+        var encontradas = 0;
+        categoria.querySelectorAll(".regla").forEach(function (regla) {
+          var coincide = !consulta || coincideCategoria ||
+            normalizar(regla.querySelector(".regla-cuerpo").textContent).indexOf(consulta) !== -1;
+          regla.hidden = !coincide;
+          if (coincide) encontradas++;
+        });
+        categoria.hidden = Boolean(consulta) && encontradas === 0;
+        if (consulta) abrirCategoria(categoria, encontradas > 0);
+        total += encontradas;
+      });
+      if (!consulta && abiertasAntesDeBuscar) {
+        categorias.forEach(function (c, i) { abrirCategoria(c, abiertasAntesDeBuscar[i]); });
+        abiertasAntesDeBuscar = null;
+      }
+      if (sinReglas) sinReglas.classList.toggle("visible", Boolean(consulta) && total === 0);
+      if (estadoBusqueda) {
+        estadoBusqueda.textContent = !consulta ? "" :
+          total === 0 ? "No se encontraron reglas" :
+          total + (total === 1 ? " regla encontrada" : " reglas encontradas");
+      }
+      actualizarBotonAlternar();
+    };
+
+    if (buscadorReglas) buscadorReglas.addEventListener("input", filtrarReglas);
+
+    // Ir a una regla (#regla-N): abre su categoría, baja hasta ella y la resalta
+    var irARegla = function (hash, suave) {
+      var coincidencia = /^#regla-(\d+)$/.exec(hash || "");
+      var regla = coincidencia && document.getElementById("regla-" + coincidencia[1]);
+      if (!regla) return false;
+
+      if (regla.hidden && buscadorReglas) {
+        buscadorReglas.value = "";
+        filtrarReglas();
+      }
+
+      // Se abre sin animación para que la posición sea la final al hacer scroll
+      contenedorReglas.classList.add("sin-animacion");
+      abrirCategoria(regla.closest(".categoria-regla"), true);
+      actualizarBotonAlternar();
+      void regla.offsetHeight;
+      contenedorReglas.classList.remove("sin-animacion");
+
+      regla.scrollIntoView({ behavior: suave && !reducirMovimiento ? "smooth" : "instant", block: "center" });
+
+      regla.classList.remove("regla-resaltada");
+      void regla.offsetWidth; // reinicia la animación si ya estaba resaltada
+      regla.classList.add("regla-resaltada");
+      clearTimeout(regla.temporizadorResaltado);
+      regla.temporizadorResaltado = setTimeout(function () {
+        regla.classList.remove("regla-resaltada");
+      }, 3400);
+      return true;
+    };
+
+    // Links internos a reglas (por ejemplo, el resumen rápido)
+    document.addEventListener("click", function (evento) {
+      var enlace = evento.target.closest('a[href^="#regla-"]');
+      if (!enlace) return;
+      var hash = enlace.getAttribute("href");
+      if (!document.getElementById(hash.slice(1))) return;
+      evento.preventDefault();
+      if (location.hash !== hash) history.pushState(null, "", hash);
+      irARegla(hash, true);
+    });
+
+    // Botón "copiar link de esta regla"
+    contenedorReglas.addEventListener("click", function (evento) {
+      var boton = evento.target.closest(".regla-link");
+      if (!boton) return;
+      var url = location.href.split("#")[0] + "#regla-" + boton.getAttribute("data-regla");
+      window.TrustMeCopiar(url);
+    });
+
+    window.addEventListener("hashchange", function () { irARegla(location.hash, true); });
+
+    // Si se entra con un link a una regla
+    if (irARegla(location.hash, false)) {
+      // Las imágenes de arriba pueden mover la página al terminar de cargar
+      window.addEventListener("load", function () {
+        var regla = document.getElementById(location.hash.slice(1));
+        if (regla && /^#regla-\d+$/.test(location.hash)) regla.scrollIntoView({ behavior: "instant", block: "center" });
+      });
+    }
+
+    actualizarBotonAlternar();
+  }
 })();

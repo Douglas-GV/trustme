@@ -11,7 +11,7 @@ donar.html        Donaciones (próximamente)
 staff.html        Apartado de admins (contenido cifrado con contraseña)
 404.html          Página de error
 css/style.css     Estilos (los colores están arriba, en :root)
-js/main.js        Navegación, animaciones, copiar, contadores de raids y wipes
+js/main.js        Navegación, animaciones, copiar, contadores, buscadores y reglas (acordeón y links #regla-N)
 js/staff.js       Descifrado del apartado staff
 img/              Logo, header y favicon
 privado/          NO se sube a GitHub (contenido del staff en texto plano + herramienta de cifrado)
