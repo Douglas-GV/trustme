@@ -235,6 +235,48 @@
     elementosRevelar.forEach(function (el) { observadorRevelar.observe(el); });
   }
 
+  /* ---------- Barra de progreso + parallax del fondo del hero ---------- */
+  if (!reducirMovimiento) {
+    var barraProgreso = document.createElement("div");
+    barraProgreso.className = "barra-progreso";
+    barraProgreso.setAttribute("aria-hidden", "true");
+    document.body.appendChild(barraProgreso);
+
+    var fondoHero = document.querySelector(".hero-fondo");
+    var pendiente = false;
+
+    function pintarScroll() {
+      pendiente = false;
+      var y = window.scrollY || window.pageYOffset;
+      var total = document.documentElement.scrollHeight - window.innerHeight;
+      barraProgreso.style.transform = "scaleX(" + (total > 0 ? Math.min(y / total, 1) : 0) + ")";
+      // El fondo baja más lento que la página (usa "translate" para no pisar el zoom)
+      if (fondoHero && y < window.innerHeight * 1.2) {
+        fondoHero.style.translate = "0 " + Math.round(y * 0.35) + "px";
+      }
+    }
+
+    window.addEventListener("scroll", function () {
+      if (!pendiente) {
+        pendiente = true;
+        requestAnimationFrame(pintarScroll);
+      }
+    }, { passive: true });
+    window.addEventListener("resize", pintarScroll);
+    pintarScroll();
+
+    /* Luz que sigue al mouse dentro de las tarjetas */
+    if (window.matchMedia("(hover: hover)").matches) {
+      document.querySelectorAll(".tarjeta-hover").forEach(function (tarjeta) {
+        tarjeta.addEventListener("pointermove", function (evento) {
+          var caja = tarjeta.getBoundingClientRect();
+          tarjeta.style.setProperty("--mx", (evento.clientX - caja.left) + "px");
+          tarjeta.style.setProperty("--my", (evento.clientY - caja.top) + "px");
+        });
+      });
+    }
+  }
+
   /* ---------- Contadores animados (cifras del resumen) ---------- */
   function animarNumero(el) {
     var destino = parseInt(el.getAttribute("data-contar"), 10);
@@ -273,13 +315,21 @@
   var toastTexto = document.getElementById("toast-texto");
   var temporizadorToast = null;
 
-  function mostrarToast(mensaje) {
+  // tipo: "ok" (por defecto) o "aviso" (icono de advertencia y dura más)
+  function mostrarToast(mensaje, tipo) {
     if (!toast) return;
+    var aviso = tipo === "aviso";
     if (toastTexto) toastTexto.textContent = mensaje;
+    var icono = toast.querySelector("i");
+    if (icono) icono.className = "bi " + (aviso ? "bi-exclamation-triangle-fill" : "bi-check-circle-fill");
+    toast.classList.toggle("toast-aviso", aviso);
     toast.classList.add("visible");
     clearTimeout(temporizadorToast);
-    temporizadorToast = setTimeout(function () { toast.classList.remove("visible"); }, 1800);
+    temporizadorToast = setTimeout(function () { toast.classList.remove("visible"); }, aviso ? 3600 : 1800);
   }
+
+  // Disponible para otras páginas (tienda.js)
+  window.TrustMeToast = mostrarToast;
 
   // Método de respaldo para navegadores viejos o sin HTTPS
   function copiarRespaldo(texto) {

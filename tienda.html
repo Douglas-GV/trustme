@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="es" class="no-js">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- SEO -->
+  <title>Tienda de skins | TrustMe · Servidor de Rust</title>
+  <meta name="description" content="Skins para tus armas, ropa y base en TrustMe. Solo estética, cero ventaja. Tus skins son tuyas para siempre, aunque se wipee el servidor.">
+  <meta name="theme-color" content="#0b0c0f">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_LA">
+  <meta property="og:site_name" content="TrustMe">
+  <meta property="og:title" content="Tienda de skins | TrustMe">
+  <meta property="og:description" content="Personaliza tus armas, ropa y base. Solo estética, cero ventaja. Tus skins son tuyas para siempre.">
+  <meta property="og:url" content="https://trustme-servers.netlify.app/tienda.html">
+  <meta property="og:image" content="https://trustme-servers.netlify.app/img/header.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://trustme-servers.netlify.app/img/header.png">
+
+  <link rel="icon" type="image/png" href="img/favicon.png">
+  <link rel="apple-touch-icon" href="img/logo.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://images.steamusercontent.com">
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" integrity="sha384-XGjxtQfXaH2tnPFa9x+ruJTuLE3Aa6LhHSWRr1XeTyhezb4abCG4ccI5AkVDxqC+" crossorigin="anonymous" rel="stylesheet">
+  <link href="css/style.css?v=6" rel="stylesheet">
+  <link href="css/tienda.css?v=1" rel="stylesheet">
+</head>
+<body data-bs-theme="dark" class="pagina-tienda">
+
+  <a class="saltar-contenido" href="#catalogo">Saltar al catálogo</a>
+
+  <!-- ========== NAVBAR ========== -->
+  <header>
+    <nav class="navbar navbar-expand-xl navbar-trustme fixed-top" id="navbar" aria-label="Navegación principal">
+      <div class="container">
+        <a class="navbar-brand" href="index.html">
+          <img src="img/logo.png" alt="" width="40" height="40">
+          TrustMe
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu" aria-controls="menu" aria-expanded="false" aria-label="Abrir menú">
+          <i class="bi bi-list" aria-hidden="true"></i>
+        </button>
+        <div class="collapse navbar-collapse" id="menu">
+          <ul class="navbar-nav ms-auto align-items-xl-center">
+            <li class="nav-item"><a class="nav-link" href="index.html#inicio">Inicio</a></li>
+            <li class="nav-item"><a class="nav-link" href="index.html#servidor">Servidor</a></li>
+            <li class="nav-item"><a class="nav-link" href="index.html#mods">Mods</a></li>
+            <li class="nav-item"><a class="nav-link" href="index.html#horarios">Raids y wipes</a></li>
+            <li class="nav-item"><a class="nav-link" href="index.html#reglas">Reglas</a></li>
+            <li class="nav-item"><a class="nav-link" href="index.html#comandos">Comandos</a></li>
+            <li class="nav-item"><a class="nav-link" href="index.html#unirse">Unirse</a></li>
+            <li class="nav-item"><a class="nav-link active" href="tienda.html" aria-current="page">Tienda</a></li>
+            <li class="nav-item"><a class="nav-link" href="donar.html">Donar</a></li>
+            <li class="nav-item ms-xl-2 mt-2 mt-xl-0">
+              <a class="btn-tm btn-tm-sm btn-discord" href="https://discord.gg/Yd8arZXkwJ" target="_blank" rel="noopener">
+                <i class="bi bi-discord" aria-hidden="true"></i> Discord
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main id="contenido">
+
+    <!-- ========== PORTADA DE LA TIENDA ========== -->
+    <section class="tienda-hero">
+      <div class="container">
+        <div class="row align-items-center g-5">
+          <div class="col-lg-7">
+            <span class="etiqueta-seccion revelar">TrustMe Skins</span>
+            <h1 class="titulo-seccion tienda-titulo revelar retraso-08">Tienda de <span class="texto-neon">skins</span></h1>
+            <p class="tienda-lead revelar retraso-16">
+              Personaliza tus armas, ropa y base. Solo estética, cero ventaja.
+              Tus skins son tuyas para siempre, aunque se wipee el servidor.
+            </p>
+
+            <ul class="sellos revelar retraso-24">
+              <li><i class="bi bi-palette2" aria-hidden="true"></i> Solo estética</li>
+              <li><i class="bi bi-infinity" aria-hidden="true"></i> Para siempre</li>
+              <li><i class="bi bi-shield-check" aria-hidden="true"></i> No es pay to win</li>
+            </ul>
+
+            <div class="como-se-usa revelar retraso-32">
+              <span class="como-se-usa-icono"><i class="bi bi-controller" aria-hidden="true"></i></span>
+              <p>
+                <strong>¿Cómo se usan?</strong> En el juego escribe
+                <button class="chip-comando" type="button" data-copiar="/skin" aria-label="Copiar el comando /skin">/skin <i class="bi bi-copy" aria-hidden="true"></i></button>,
+                mete tu ítem en la caja y elige la skin.
+              </p>
+            </div>
+
+            <div class="d-flex flex-wrap gap-3 mt-4 revelar retraso-32">
+              <a class="btn-tm btn-neon" href="#catalogo"><i class="bi bi-grid-3x3-gap" aria-hidden="true"></i> Ver catálogo</a>
+              <a class="btn-tm btn-contorno" href="#packs"><i class="bi bi-box-seam" aria-hidden="true"></i> Packs con descuento</a>
+            </div>
+          </div>
+
+          <!-- Abanico de skins (se llena con las primeras del catálogo) -->
+          <div class="col-lg-5 d-none d-lg-block">
+            <div class="abanico" id="abanico" aria-hidden="true">
+              <div class="abanico-carta"></div>
+              <div class="abanico-carta"></div>
+              <div class="abanico-carta"></div>
+            </div>
+          </div>
+        </div>
+
+        <p class="aviso-workshop revelar">
+          <i class="bi bi-info-circle" aria-hidden="true"></i>
+          Skins de la comunidad del Steam Workshop. Solo funcionan en TrustMe. No son skins oficiales de Rust.
+        </p>
+      </div>
+    </section>
+
+    <!-- ========== GACHA + CÓMO COMPRAR ========== -->
+    <section class="seccion-tienda" id="como-comprar">
+      <div class="container">
+
+        <div class="bloque-gacha revelar">
+          <span class="gacha-icono"><i class="bi bi-dice-5" aria-hidden="true"></i></span>
+          <div>
+            <h2 class="gacha-titulo">Gacha <span class="texto-fuego">gratis</span></h2>
+            <p>Juega en TrustMe y gana giros gratis cada wipe para conseguir skins al azar dentro del juego.</p>
+          </div>
+        </div>
+
+        <div class="text-center mt-5 pt-lg-3">
+          <span class="etiqueta-seccion revelar">Paso a paso</span>
+          <h2 class="titulo-seccion revelar">Cómo comprar</h2>
+        </div>
+
+        <ol class="pasos-compra">
+          <li class="paso-compra revelar">
+            <span class="paso-compra-icono"><i class="bi bi-cart-check" aria-hidden="true"></i><b>1</b></span>
+            <h3>Arma tu carrito</h3>
+            <p>Elige skins sueltas o packs y descarga tu orden en PDF.</p>
+          </li>
+          <li class="paso-compra revelar retraso-08">
+            <span class="paso-compra-icono"><i class="bi bi-credit-card-2-front" aria-hidden="true"></i><b>2</b></span>
+            <h3>Paga</h3>
+            <p>Por SINPE, PayPal o Ko-fi. Los datos están en la página <a href="donar.html">Donar</a>.</p>
+          </li>
+          <li class="paso-compra revelar retraso-16">
+            <span class="paso-compra-icono"><i class="bi bi-ticket-perforated" aria-hidden="true"></i><b>3</b></span>
+            <h3>Abre un ticket</h3>
+            <p>Ticket de donación en el canal <strong>#tickets</strong> de nuestro <a href="https://discord.gg/Yd8arZXkwJ" target="_blank" rel="noopener">Discord</a> con el comprobante y tu PDF.</p>
+          </li>
+          <li class="paso-compra revelar retraso-24">
+            <span class="paso-compra-icono"><i class="bi bi-gift" aria-hidden="true"></i><b>4</b></span>
+            <h3>Recibe tus skins</h3>
+            <p>El staff verifica y te las entrega. Escribe <code>/skin</code> en el juego.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ========== CATÁLOGO ========== -->
+    <section class="seccion-tienda" id="catalogo" tabindex="-1">
+      <div class="container">
+        <div class="text-center">
+          <span class="etiqueta-seccion revelar">Catálogo</span>
+          <h2 class="titulo-seccion revelar">Elige tu <span class="texto-neon">estilo</span></h2>
+          <p class="intro-seccion revelar">Cada skin suelta cuesta <strong class="texto-dorado">$5</strong>. Toca la imagen para verla en grande.</p>
+        </div>
+
+        <div class="barra-catalogo" id="barra-catalogo">
+          <div class="filtros" role="group" aria-label="Filtrar por categoría" id="filtros">
+            <button class="filtro activo" type="button" aria-pressed="true" data-categoria="todas"><i class="bi bi-stars" aria-hidden="true"></i> Todas <span class="filtro-n" data-n="todas"></span></button>
+            <button class="filtro" type="button" aria-pressed="false" data-categoria="armas"><i class="bi bi-crosshair" aria-hidden="true"></i> Armas <span class="filtro-n" data-n="armas"></span></button>
+            <button class="filtro" type="button" aria-pressed="false" data-categoria="vestimenta"><i class="bi bi-person-standing" aria-hidden="true"></i> Vestimenta <span class="filtro-n" data-n="vestimenta"></span></button>
+            <button class="filtro" type="button" aria-pressed="false" data-categoria="construccion"><i class="bi bi-bricks" aria-hidden="true"></i> Construcción <span class="filtro-n" data-n="construccion"></span></button>
+            <button class="filtro" type="button" aria-pressed="false" data-categoria="accesorios"><i class="bi bi-tools" aria-hidden="true"></i> Accesorios <span class="filtro-n" data-n="accesorios"></span></button>
+          </div>
+          <div class="barra-catalogo-fila">
+            <div class="buscador buscador-tienda">
+              <i class="bi bi-search" aria-hidden="true"></i>
+              <input type="search" id="buscar-skin" placeholder="Busca skin, ítem o creador…" aria-label="Buscar skins" autocomplete="off">
+            </div>
+            <p class="contador-resultados" id="contador-resultados" aria-live="polite"></p>
+          </div>
+        </div>
+
+        <div class="grid-skins" id="grid-skins" aria-busy="true">
+          <!-- Esqueletos mientras carga -->
+          <div class="skin-esqueleto"></div><div class="skin-esqueleto"></div><div class="skin-esqueleto"></div><div class="skin-esqueleto"></div>
+        </div>
+
+        <div class="estado-catalogo" id="estado-catalogo" hidden></div>
+      </div>
+    </section>
+
+    <!-- ========== PACKS ========== -->
+    <section class="seccion-tienda seccion-alt" id="packs">
+      <div class="container">
+        <div class="text-center">
+          <span class="etiqueta-seccion revelar">Ahorra hasta 40%</span>
+          <h2 class="titulo-seccion revelar">Packs</h2>
+          <p class="intro-seccion revelar">
+            Elige un pack, escoge tú mismo las skins de esa categoría y paga menos.
+            Mismos precios en todas las categorías.
+          </p>
+        </div>
+        <div class="grid-packs" id="grid-packs"></div>
+        <p class="nota-packs revelar"><i class="bi bi-info-circle" aria-hidden="true"></i> Si una categoría todavía no tiene suficientes skins para un tamaño, ese pack aparece como <em>Próximamente</em>.</p>
+      </div>
+    </section>
+
+    <div class="container">
+      <p class="aviso-workshop aviso-workshop-pie">
+        <i class="bi bi-info-circle" aria-hidden="true"></i>
+        Skins de la comunidad del Steam Workshop. Solo funcionan en TrustMe. No son skins oficiales de Rust.
+      </p>
+    </div>
+  </main>
+
+  <!-- ========== FOOTER ========== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-lg-5">
+          <a class="footer-marca" href="index.html">
+            <img src="img/logo.png" alt="" width="48" height="48" loading="lazy">
+            TrustMe
+          </a>
+          <p class="mb-2">Rust en español para los que trabajan o estudian.</p>
+          <p class="mono small mb-0">45.126.211.33:28015</p>
+        </div>
+        <div class="col-6 col-lg-3">
+          <h4>Enlaces</h4>
+          <ul>
+            <li><a href="index.html#servidor">Servidor</a></li>
+            <li><a href="index.html#reglas">Reglas</a></li>
+            <li><a href="index.html#comandos">Comandos</a></li>
+            <li><a href="index.html#unirse">Cómo unirse</a></li>
+            <li><a href="tienda.html">Tienda</a></li>
+            <li><a href="donar.html">Donar</a></li>
+          </ul>
+        </div>
+        <div class="col-6 col-lg-4">
+          <h4>Comunidad</h4>
+          <ul>
+            <li><a href="https://discord.gg/Yd8arZXkwJ" target="_blank" rel="noopener"><i class="bi bi-discord" aria-hidden="true"></i> Discord</a></li>
+            <li><a href="https://diezai.link" target="_blank" rel="noopener"><i class="bi bi-link-45deg" aria-hidden="true"></i> diezai.link</a><span class="etiqueta-construccion">en construcción</span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-pie">
+        <p>TrustMe © 2026 · No afiliado a Facepunch Studios.</p>
+        <a class="enlace-staff" href="staff.html">Staff</a>
+      </div>
+    </div>
+  </footer>
+
+  <button class="volver-arriba" id="volver-arriba" type="button" aria-label="Volver arriba">
+    <i class="bi bi-arrow-up" aria-hidden="true"></i>
+  </button>
+
+  <!-- ========== BOTÓN FLOTANTE DEL CARRITO ========== -->
+  <button class="carrito-flotante" id="abrir-carrito" type="button" aria-controls="panel-carrito" aria-label="Abrir carrito (vacío)">
+    <i class="bi bi-bag" aria-hidden="true"></i>
+    <span class="carrito-flotante-texto">Carrito</span>
+    <span class="carrito-contador" id="carrito-contador">0</span>
+    <span class="carrito-flotante-total" id="carrito-flotante-total">$0</span>
+  </button>
+
+  <!-- ========== PANEL DEL CARRITO ========== -->
+  <div class="offcanvas offcanvas-end panel-carrito" tabindex="-1" id="panel-carrito" aria-labelledby="titulo-carrito">
+    <div class="offcanvas-header">
+      <h2 class="offcanvas-title" id="titulo-carrito"><i class="bi bi-bag" aria-hidden="true"></i> Tu carrito</h2>
+      <button type="button" class="btn-cerrar" data-bs-dismiss="offcanvas" aria-label="Cerrar carrito"><i class="bi bi-x-lg" aria-hidden="true"></i></button>
+    </div>
+    <div class="offcanvas-body" id="cuerpo-carrito"></div>
+    <div class="carrito-pie" id="pie-carrito">
+      <div class="carrito-total">
+        <span>Total</span>
+        <strong id="carrito-total">$0 USD</strong>
+      </div>
+      <p class="carrito-ahorro" id="carrito-ahorro" hidden></p>
+      <button class="btn-tm btn-neon w-100" id="ir-a-pedido" type="button" disabled>
+        <i class="bi bi-file-earmark-pdf" aria-hidden="true"></i> Descargar orden de pedido
+      </button>
+      <button class="btn-vaciar" id="vaciar-carrito" type="button"><i class="bi bi-trash3" aria-hidden="true"></i> Vaciar carrito</button>
+    </div>
+  </div>
+
+  <!-- ========== MODAL: VISTA AMPLIADA ========== -->
+  <div class="modal fade modal-tm" id="modal-skin" tabindex="-1" aria-labelledby="modal-skin-titulo" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content">
+        <button type="button" class="btn-cerrar btn-cerrar-flotante" data-bs-dismiss="modal" aria-label="Cerrar"><i class="bi bi-x-lg" aria-hidden="true"></i></button>
+        <div class="vista-skin" id="vista-skin"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== MODAL: ELEGIR SKINS DEL PACK ========== -->
+  <div class="modal fade modal-tm" id="modal-pack" tabindex="-1" aria-labelledby="modal-pack-titulo" aria-hidden="true" data-bs-backdrop="static">
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-xl modal-fullscreen-sm-down">
+      <div class="modal-content">
+        <div class="modal-header selector-cabecera">
+          <div class="min-w-0 flex-grow-1">
+            <h2 class="modal-title" id="modal-pack-titulo">Pack</h2>
+            <p class="selector-sub" id="modal-pack-sub"></p>
+            <div class="selector-progreso" aria-hidden="true"><span id="selector-barra"></span></div>
+          </div>
+          <button type="button" class="btn-cerrar" data-bs-dismiss="modal" aria-label="Cerrar"><i class="bi bi-x-lg" aria-hidden="true"></i></button>
+        </div>
+        <div class="modal-body">
+          <div class="buscador buscador-tienda buscador-selector">
+            <i class="bi bi-search" aria-hidden="true"></i>
+            <input type="search" id="buscar-en-pack" placeholder="Buscar en esta categoría…" aria-label="Buscar skins para el pack" autocomplete="off">
+          </div>
+          <div class="grid-selector" id="grid-selector"></div>
+        </div>
+        <div class="modal-footer selector-pie">
+          <p class="selector-contador" id="selector-contador" aria-live="polite">0 de 5 elegidas</p>
+          <button class="btn-tm btn-neon" id="confirmar-pack" type="button" disabled>
+            <i class="bi bi-check2-circle" aria-hidden="true"></i> <span>Agregar pack</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== MODAL: DATOS DEL PEDIDO Y CONFIRMACIÓN ========== -->
+  <div class="modal fade modal-tm" id="modal-pedido" tabindex="-1" aria-labelledby="modal-pedido-titulo" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-fullscreen-sm-down">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 class="modal-title" id="modal-pedido-titulo">Tus datos</h2>
+          <button type="button" class="btn-cerrar" data-bs-dismiss="modal" aria-label="Cerrar"><i class="bi bi-x-lg" aria-hidden="true"></i></button>
+        </div>
+
+        <!-- Paso 1: formulario -->
+        <form class="modal-body" id="form-pedido" novalidate>
+          <p class="mb-4">Los necesitamos para entregarte las skins. Aparecerán en tu orden.</p>
+
+          <div class="campo-grupo">
+            <label class="form-label" for="dato-nombre">Nombre en Rust</label>
+            <input class="campo-tm" id="dato-nombre" name="nombre" type="text" maxlength="40" autocomplete="nickname" required>
+            <p class="campo-error" id="error-nombre"></p>
+          </div>
+
+          <div class="campo-grupo">
+            <label class="form-label" for="dato-steamid">SteamID64</label>
+            <input class="campo-tm mono" id="dato-steamid" name="steamid" type="text" inputmode="numeric" maxlength="17" placeholder="7656119XXXXXXXXXX" autocomplete="off" required aria-describedby="ayuda-steamid">
+            <p class="campo-error" id="error-steamid"></p>
+            <details class="ayuda-steamid" id="ayuda-steamid">
+              <summary><i class="bi bi-question-circle" aria-hidden="true"></i> ¿Cómo encuentro mi SteamID64?</summary>
+              <p>Son <strong>17 dígitos</strong> que empiezan con <code>7656</code>.</p>
+              <ul>
+                <li>Pega el link de tu perfil de Steam en <a href="https://steamid.io" target="_blank" rel="noopener">steamid.io</a> y copia el valor <em>steamID64</em>.</li>
+                <li>O en Steam: tu perfil → clic derecho → <em>Copiar URL</em>. Si el link es <code>…/profiles/7656…</code>, ese número es tu SteamID64.</li>
+                <li>En el juego también lo ves con <code>F1</code> → escribe <code>status</code>.</li>
+              </ul>
+            </details>
+          </div>
+
+          <div class="campo-grupo">
+            <label class="form-label" for="dato-discord">Usuario de Discord</label>
+            <input class="campo-tm" id="dato-discord" name="discord" type="text" maxlength="40" placeholder="tu_usuario" autocomplete="off" required>
+            <p class="campo-error" id="error-discord"></p>
+          </div>
+
+          <div class="resumen-pedido" id="resumen-pedido"></div>
+
+          <button class="btn-tm btn-neon w-100 mt-3" type="submit" id="boton-generar">
+            <i class="bi bi-download" aria-hidden="true"></i> <span>Descargar orden en PDF</span>
+          </button>
+          <p class="campo-error text-center mt-2" id="error-pdf" role="alert"></p>
+        </form>
+
+        <!-- Paso 2: confirmación -->
+        <div class="modal-body confirmacion" id="confirmacion" hidden>
+          <div class="confirmacion-sello"><i class="bi bi-check-lg" aria-hidden="true"></i></div>
+          <p class="confirmacion-etiqueta">Orden descargada</p>
+          <p class="confirmacion-numero mono" id="confirmacion-numero">TM-00000000-XXXX</p>
+          <p class="text-center">Guarda tu PDF. Ahora completa tu compra:</p>
+          <ol class="confirmacion-pasos">
+            <li>Paga el total de <strong id="confirmacion-total">$0</strong> por SINPE, PayPal o Ko-fi (datos en la página Donar).</li>
+            <li>Abre un ticket de donación en el canal <strong>#tickets</strong> de nuestro Discord.</li>
+            <li>Envía el comprobante de tu pago y el PDF de tu orden.</li>
+            <li>Cuando el staff verifique el pago, recibirás tus skins. Escribe <code>/skin</code> en el juego.</li>
+          </ol>
+          <div class="d-grid gap-2 d-sm-flex">
+            <a class="btn-tm btn-neon flex-fill" href="donar.html" target="_blank" rel="noopener"><i class="bi bi-heart" aria-hidden="true"></i> Ir a Donar</a>
+            <a class="btn-tm btn-discord flex-fill" href="https://discord.gg/Yd8arZXkwJ" target="_blank" rel="noopener"><i class="bi bi-discord" aria-hidden="true"></i> Abrir Discord</a>
+          </div>
+          <div class="confirmacion-extra">
+            <button class="btn-enlace" type="button" id="descargar-otra-vez"><i class="bi bi-arrow-repeat" aria-hidden="true"></i> Descargar el PDF otra vez</button>
+            <button class="btn-enlace" type="button" id="vaciar-tras-pedido"><i class="bi bi-trash3" aria-hidden="true"></i> Vaciar carrito</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-tm" id="toast" role="status" aria-live="polite">
+    <i class="bi bi-check-circle-fill" aria-hidden="true"></i><span id="toast-texto">¡Copiado!</span>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+  <script src="js/main.js?v=6"></script>
+  <script src="js/tienda.js?v=1"></script>
+</body>
+</html>

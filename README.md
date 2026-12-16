@@ -8,11 +8,18 @@ No necesita instalar nada ni "compilar": se sube tal cual a Netlify.
 ```
 index.html        Página principal
 donar.html        Donaciones (PayPal, Ko-fi y SINPE Móvil)
+tienda.html       Tienda de skins (catálogo, packs, carrito y orden de pedido en PDF)
 staff.html        Apartado de admins (contenido cifrado con contraseña)
 404.html          Página de error
 css/style.css     Estilos (los colores están arriba, en :root)
 js/main.js        Navegación, animaciones, copiar, contadores, buscadores y reglas (acordeón y links #regla-N)
 js/staff.js       Descifrado del apartado staff
+css/tienda.css    Estilos de la tienda
+js/tienda.js      Lógica de la tienda (filtros, packs, carrito, PDF)
+data/skins-lista.json  Lista de skins que mantienes a mano
+data/skins.json   Catálogo que lee la tienda (lo genera el script, no lo edites)
+scripts/actualizar-skins.mjs  Script que arma data/skins.json con datos de Steam
+servidor/         NO se sube a GitHub (comandos /skin add para pegar en el juego)
 img/              Logo, header y favicon
 privado/          NO se sube a GitHub (contenido del staff en texto plano + herramienta de cifrado)
 netlify.toml      Configuración de Netlify
@@ -122,6 +129,69 @@ server.writecfg
    (o te ofrece usar sus DNS). Sigue los pasos que muestra.
 4. El certificado HTTPS se activa solo en unos minutos.
 5. Luego actualiza `server.url` y los links `og:` del paso 3.
+
+---
+
+## 7. Tienda de skins: agregar o quitar skins
+
+La tienda **nunca** llama a Steam desde el navegador: solo lee `data/skins.json`.
+Ese archivo lo genera un script a partir de tu lista. Necesitas [Node.js](https://nodejs.org) 18 o más nuevo
+(en la terminal, `node --version` te dice cuál tienes).
+
+1. **Edita `data/skins-lista.json`** y agrega una línea por skin:
+
+   ```json
+   [
+     { "id": "3856611881", "categoria": "armas", "item": "AK-47", "shortname": "rifle.ak", "exclusiva": false },
+     { "id": "1234567890", "categoria": "vestimenta", "item": "Capucha", "shortname": "hoodie", "exclusiva": true }
+   ]
+   ```
+
+   - `id`: el número que sale al final del link del Workshop (`...filedetails/?id=ESTE_NÚMERO`).
+   - `categoria`: `armas`, `vestimenta`, `construccion` o `accesorios` (sin tilde).
+   - `item`: el nombre que se muestra en la web (en español).
+   - `shortname`: el nombre interno del ítem en Rust (por ejemplo `rifle.ak`, `hoodie`, `wall.external.high.stone`).
+   - `exclusiva`: `true` si solo se puede comprar (no sale en el gacha). Sale con la etiqueta **Exclusiva**.
+   - Ojo con las comas: cada línea termina en coma, **menos la última**.
+
+2. **Corre el script** en la terminal de VS Code (desde la carpeta del sitio):
+
+   ```bash
+   node scripts/actualizar-skins.mjs
+   ```
+
+   Busca en Steam el nombre, la imagen y el creador de cada skin y genera:
+   - `data/skins.json` (lo que ve la tienda).
+   - `servidor/comandos-skins.txt` (comandos para el juego; esta carpeta **no** se sube).
+
+   Si una skin ya no existe en Steam, el script avisa en amarillo y la deja fuera.
+
+3. **Revisa** la tienda con Live Server y sube los cambios:
+
+   ```bash
+   git add .
+   git commit -m "Tienda: nuevas skins"
+   git push
+   ```
+
+4. **En el juego** (como admin), pega en el chat los comandos **nuevos** de `servidor/comandos-skins.txt`, uno por línea:
+
+   ```
+   /skin add rifle.ak 3856611881 skins.3856611881
+   ```
+
+   El archivo trae todas las skins; las que ya habías agregado antes no hace falta repetirlas.
+
+> **Precios y packs:** están al inicio de `js/tienda.js` (`PRECIO_SUELTA` y `TAMANOS_PACK`). Si los cambias,
+> cambia también los textos de `tienda.html` que los mencionan (por ejemplo "Ahorra hasta 40%").
+> Un pack solo se puede comprar si su categoría tiene al menos tantas skins como el tamaño del pack;
+> si no, aparece como **Próximamente**.
+
+### Entregar un pedido (staff)
+
+El jugador manda por ticket su comprobante y el PDF. Al final del PDF hay un bloque **PARA EL STAFF** con
+un comando por skin (`oxide.grant user <SteamID64> skins.<id>`). Verifica el pago y pega esos comandos
+en la consola del servidor o en F1. El jugador las ve escribiendo `/skin` en el juego.
 
 ---
 
