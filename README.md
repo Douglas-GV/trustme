@@ -7,7 +7,7 @@ No necesita instalar nada ni "compilar": se sube tal cual a Netlify.
 
 ```
 index.html        Página principal
-donar.html        Donaciones (próximamente)
+donar.html        Donaciones (PayPal, Ko-fi y SINPE Móvil)
 staff.html        Apartado de admins (contenido cifrado con contraseña)
 404.html          Página de error
 css/style.css     Estilos (los colores están arriba, en :root)
@@ -127,7 +127,6 @@ server.writecfg
 
 ## Pendientes (TODO)
 
-- **Donaciones** (`donar.html`): poner los links de PayPal / Ko-fi / SINPE Móvil cuando existan y revisar la nota de "no dan ventajas de juego".
 - **Redes sociales** (footer de `index.html`): hay un bloque comentado listo para Instagram, TikTok y YouTube.
 - **Link de Gravatar** (`diezai.link`): marcado "en construcción"; para quitarlo, borra ese `<li>` del footer.
 - **Links `og:`**: cambiar `https://TU-SITIO.netlify.app` por el link real.
