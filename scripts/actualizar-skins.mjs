@@ -65,8 +65,37 @@ const ETIQUETAS_WORKSHOP = {
   "shotgun.waterpipe": ["Waterpipe Shotgun"],
   "bow.hunting": ["Bow"],
   "crossbow": ["Crossbow"],
-  "rocket.launcher": ["Rocket Launcher"]
+  "rocket.launcher": ["Rocket Launcher"],
+  // Construcción
+  "door.hinged.wood": ["Wooden Door"],
+  "door.hinged.metal": ["Sheet Metal Door"],
+  "door.hinged.toptier": ["Armored Door"],
+  "door.double.hinged.wood": ["Wooden Double Door"],
+  "door.double.hinged.metal": ["Sheet Metal Double Door"],
+  "door.double.hinged.toptier": ["Armored Double Door"],
+  "wall.frame.garagedoor": ["Garage Door"],
+  "sleepingbag": ["Sleeping Bag"],
+  "box.wooden.large": ["Large Wood Box"],
+  "box.wooden": ["Wood Storage Box"],
+  // Accesorios
+  "rock": ["Rock"],
+  // Vestimenta
+  "metal.facemask": ["Metal Facemask"],
+  "metal.plate.torso": ["Metal Chest Plate"],
+  "hoodie": ["Hoodie"],
+  "pants": ["Pants"],
+  "shoes.boots": ["Work Boots", "Boots"],
+  "coffeecan.helmet": ["Coffee Can Helmet"],
+  "roadsign.jacket": ["Roadsign Vest", "Roadsign Jacket"],
+  "roadsign.kilt": ["Roadsign Pants"],
+  "roadsign.gloves": ["Roadsign Gloves"],
+  "jacket.snow": ["Snow Jacket"],
+  "mask.balaclava": ["Balaclava"],
+  "tactical.gloves": ["Tactical Gloves"]
 };
+
+// Palabras en el título que suelen indicar un ítem oficial (Twitch Drops, DLC)
+const PALABRAS_OFICIAL = /\b(twitch|drops?|dlc)\b/i;
 // Etiquetas del Workshop que no dicen de qué ítem es la skin
 const ETIQUETAS_GENERICAS = new Set(["skin", "version1", "version2", "version3"]);
 
@@ -75,7 +104,8 @@ const ETIQUETAS_GENERICAS = new Set(["skin", "version1", "version2", "version3"]
 const PALABRAS_RELLENO = new Set([
   "ak", "ak47", "47", "thompson", "tommy", "mp5", "mp5a4", "hmlmg", "hmlgm", "lmg", "bolt", "rifle", "sar", "semi",
   "auto", "automatic", "semiauto", "skin", "v", "v1", "v2", "v3", "cut", "sight", "sights", "transparent",
-  "transparency", "camo", "modified", "ads", "optimized", "the", "of", "a", "edition"
+  "transparency", "camo", "modified", "ads", "optimized", "the", "of", "a", "edition", "glow", "python",
+  "door", "armored", "garage", "sleeping", "bag", "box", "large", "wood", "wooden", "rock"
 ]);
 
 // ---------- Utilidades ----------
@@ -156,7 +186,8 @@ async function leerLista() {
       item: String(s.item).trim(),
       shortname: String(s.shortname).trim(),
       exclusiva: s.exclusiva === true,
-      revisada: s.revisada === true
+      revisada: s.revisada === true,
+      shortnamePorConfirmar: s.shortnamePorConfirmar === true
     });
   });
   return { validas, invalidas, total: lista.length };
@@ -227,7 +258,7 @@ let usarHtml = false;
 
 // Si Steam responde 429 (demasiadas consultas), espera y reintenta unas veces.
 // Si sigue bloqueando, no se le vuelve a consultar en esta corrida.
-const ESPERAS_429_S = [20, 45];
+const ESPERAS_429_S = [15];
 let mercadoBloqueado = false;
 
 async function buscarEnMercado(titulo) {
@@ -310,7 +341,7 @@ async function main() {
   const idsCreadores = [...new Set([...detalles.values()].filter((d) => d.result === 1).map((d) => String(d.creator)))];
   await Promise.all(idsCreadores.map(async (id) => creadores.set(id, await nombreCreador(id))));
 
-  const descartadas = [...invalidas]; // { s, motivo }
+  const descartadas = [...invalidas]; // { s, motivo, tipo? }  tipo: "oficial" | "shortname"
   const advertencias = []; // { s, motivo }
   const titulos = new Map();
   const candidatas = [];
@@ -325,6 +356,21 @@ async function main() {
     }
     const titulo = limpiarTitulo(d.title) || `Skin ${s.id}`;
     titulos.set(s.id, titulo);
+
+    if (s.shortnamePorConfirmar) {
+      const etiquetas = (d.tags || []).map((t) => t.tag).filter((t) => !ETIQUETAS_GENERICAS.has(String(t).toLowerCase()));
+      const motivo = `SHORTNAME POR CONFIRMAR (sugerido: ${s.shortname}; etiqueta de Steam: "${etiquetas.join(", ")}")`;
+      console.warn(amarillo(`⚠ ${s.id} "${titulo}": ${motivo}. No se publica.`));
+      descartadas.push({ s, motivo, tipo: "shortname" });
+      continue;
+    }
+
+    if (!s.revisada && PALABRAS_OFICIAL.test(titulo)) {
+      const motivo = `POSIBLE SKIN OFICIAL — el título menciona "${titulo.match(PALABRAS_OFICIAL)[0]}"`;
+      console.warn(rojo(`✖ ${motivo}: ${s.id} "${titulo}". No se publica.`));
+      descartadas.push({ s, motivo, tipo: "oficial" });
+      continue;
+    }
 
     const revision = revisarItem(s, d);
     if (!revision.ok) {
@@ -384,7 +430,7 @@ async function main() {
     if (parecidas.length) {
       const enMercado = parecidas.map((n) => `"${n}"`).join(", ");
       console.warn(rojo(`✖ POSIBLE SKIN OFICIAL — revisar a mano: ${s.id} "${titulo}" ≈ Mercado: ${enMercado}. No se publica.`));
-      descartadas.push({ s, motivo: `POSIBLE SKIN OFICIAL — revisar a mano (Mercado: ${enMercado})` });
+      descartadas.push({ s, motivo: `POSIBLE SKIN OFICIAL — revisar a mano (Mercado: ${enMercado})`, tipo: "oficial" });
       continue;
     }
     skins.push(skin);
@@ -413,8 +459,13 @@ async function main() {
   console.log("  Por ítem:");
   for (const [item, n] of contar("item")) console.log(`    ${item.padEnd(24)}${n}`);
 
-  console.log((descartadas.length ? rojo : verde)(`\nDescartadas: ${descartadas.length}`));
-  for (const { s, motivo } of descartadas) console.log(rojo(`    ${etiqueta(s)} → ${motivo}`));
+  const grupo = (nombre, lista, color) => {
+    console.log((lista.length ? color : verde)(`\n${nombre}: ${lista.length}`));
+    for (const { s, motivo } of lista) console.log(color(`    ${etiqueta(s)} → ${motivo}`));
+  };
+  grupo("Posibles skins oficiales (no publicadas)", descartadas.filter((x) => x.tipo === "oficial"), rojo);
+  grupo("Shortname por confirmar (no publicadas)", descartadas.filter((x) => x.tipo === "shortname"), amarillo);
+  grupo("Otras descartadas", descartadas.filter((x) => !x.tipo), rojo);
 
   console.log((advertencias.length ? amarillo : verde)(`\nCon advertencias: ${advertencias.length}`));
   for (const { s, motivo } of advertencias) console.log(amarillo(`    ${etiqueta(s)} → ${motivo}`));
