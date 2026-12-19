@@ -1969,6 +1969,7 @@ code {
 .donde-panel { background: rgba(61, 139, 255, 0.15); color: #8cbcff; }
 .donde-f1 { background: rgba(255, 122, 26, 0.15); color: var(--color-fuego-2); }
 .donde-chat { background: rgba(214, 92, 245, 0.15); color: #eaa6ff; }
+.donde-discord { background: rgba(88, 101, 242, 0.18); color: #a9b2ff; }
 
 .staff-seccion {
   margin-bottom: 2.5rem;
