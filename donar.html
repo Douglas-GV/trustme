@@ -88,7 +88,7 @@
             <span class="icono-tarjeta"><i class="bi bi-paypal" aria-hidden="true"></i></span>
             <h2 class="h3">PayPal</h2>
             <p>Pagos con tarjeta o saldo de PayPal.</p>
-            <a class="btn-tm btn-neon" href="https://www.paypal.com/donate/?hosted_button_id=Y465JCV4UBT4C" target="_blank" rel="noopener">Donar con PayPal</a>
+            <a class="btn-tm btn-neon" href="https://www.paypal.com/donate/?hosted_button_id=Y465JCV4UBT4C" target="_blank" rel="noopener" data-terminos>Donar con PayPal</a>
           </div>
         </div>
 
@@ -98,7 +98,7 @@
             <span class="icono-tarjeta"><i class="bi bi-cup-hot" aria-hidden="true"></i></span>
             <h2 class="h3">Ko-fi</h2>
             <p>Apoyos pequeños, rápido y sin complicaciones.</p>
-            <a class="btn-tm btn-neon" href="https://ko-fi.com/trustme_servers" target="_blank" rel="noopener">Donar en Ko-fi</a>
+            <a class="btn-tm btn-neon" href="https://ko-fi.com/trustme_servers" target="_blank" rel="noopener" data-terminos>Donar en Ko-fi</a>
           </div>
         </div>
 
@@ -109,11 +109,16 @@
             <h2 class="h3">SINPE Móvil</h2>
             <p>Para jugadores de Costa Rica.</p>
             <p class="mono">7285-9626 · Douglas Guevara Vargas</p>
-            <button class="btn-tm btn-neon" type="button" data-copiar="72859626">Copiar número</button>
+            <button class="btn-tm btn-neon" type="button" data-copiar="72859626" data-terminos>Copiar número</button>
           </div>
         </div>
 
       </div>
+
+      <!-- Términos de donación: el modal lo crea js/terminos.js -->
+      <p class="donar-terminos revelar">
+        <button class="enlace-terminos" type="button" data-ver-terminos><i class="bi bi-file-earmark-text" aria-hidden="true"></i> Ver términos de donación</button>
+      </p>
 
       <!-- Acceso destacado a la tienda de skins -->
       <a class="banner-tienda revelar" href="tienda.html">
@@ -189,5 +194,6 @@
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
   <script src="js/main.js?v=6"></script>
+  <script src="js/terminos.js?v=1"></script>
 </body>
 </html>

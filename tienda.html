@@ -122,6 +122,39 @@
       </div>
     </section>
 
+    <!-- ========== POR QUÉ EXISTE ESTA TIENDA ========== -->
+    <section class="seccion-tienda seccion-mision" id="mision" aria-labelledby="titulo-mision">
+      <div class="container">
+        <div class="text-center">
+          <span class="etiqueta-seccion revelar">Nuestra misión</span>
+          <h2 class="titulo-seccion revelar" id="titulo-mision">Por qué existe <span class="texto-neon">esta tienda</span></h2>
+          <p class="intro-seccion revelar">Esta tienda nació con dos propósitos, y los dos nos importan por igual.</p>
+        </div>
+
+        <div class="row g-3 g-lg-4 mision-tarjetas">
+          <div class="col-md-6 revelar">
+            <article class="mision-card mision-servidor">
+              <span class="mision-icono"><i class="bi bi-heart-pulse" aria-hidden="true"></i></span>
+              <h3>Mantener TrustMe vivo</h3>
+              <p>Mantener un servidor cuesta dinero cada mes. Queríamos una forma de sostenerlo sin convertirlo en pay to win, así que todo lo que ofrecemos es estético: nadie gana ventaja por apoyar. Cada skin que eliges ayuda a que el servidor siga en línea para toda la comunidad.</p>
+            </article>
+          </div>
+          <div class="col-md-6 revelar retraso-08">
+            <article class="mision-card mision-creadores">
+              <span class="mision-icono"><i class="bi bi-palette2" aria-hidden="true"></i></span>
+              <h3>Dar a conocer a los creadores</h3>
+              <p>Detrás de cada skin hay un artista de la comunidad de Rust que dedicó horas a crearla y que sueña con verla dentro del juego de forma oficial. Muchos de esos trabajos increíbles pasan desapercibidos en el Steam Workshop. Por eso los traemos a TrustMe: para que los pruebes en partida, los conozcas y, si te gustan, entres a su página del Workshop y votes por ellos para que Facepunch los agregue oficialmente al juego.</p>
+            </article>
+          </div>
+        </div>
+
+        <div class="mision-cierre revelar">
+          <span class="mision-cierre-icono"><i class="bi bi-hand-thumbs-up" aria-hidden="true"></i></span>
+          <p><strong>No buscamos lucrar con el trabajo de los creadores, sino darles la visibilidad que merecen.</strong> Si una skin te enamora, regálale tu voto en el Workshop: puede ser el empujón que necesita para llegar al juego.</p>
+        </div>
+      </div>
+    </section>
+
     <!-- ========== GACHA + CÓMO COMPRAR ========== -->
     <section class="seccion-tienda" id="como-comprar">
       <div class="container">
@@ -372,6 +405,14 @@
             <p class="campo-error" id="error-discord"></p>
           </div>
 
+          <div class="campo-grupo">
+            <label class="casilla-tm" for="dato-terminos" id="casilla-terminos">
+              <input type="checkbox" id="dato-terminos" name="terminos" required aria-describedby="error-terminos">
+              <span>He leído y acepto los <button class="enlace-terminos" type="button" id="ver-terminos-pedido">términos de donación</button></span>
+            </label>
+            <p class="campo-error" id="error-terminos"></p>
+          </div>
+
           <div class="resumen-pedido" id="resumen-pedido"></div>
 
           <button class="btn-tm btn-neon w-100 mt-3" type="submit" id="boton-generar">
@@ -411,6 +452,7 @@
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
   <script src="js/main.js?v=6"></script>
+  <script src="js/terminos.js?v=1"></script>
   <script src="js/tienda.js?v=1"></script>
 </body>
 </html>

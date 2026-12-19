@@ -187,7 +187,8 @@
           '<p class="skin-item">' + escapar(s.item) + "</p>" +
           '<h3 class="skin-nombre">' + escapar(s.nombre) + "</h3>" +
           '<p class="skin-creador">por <a href="' + escapar(s.creadorUrl) + '" target="_blank" rel="noopener">' + escapar(s.creador) + "</a></p>" +
-          '<a class="skin-workshop" href="' + escapar(s.workshop) + '" target="_blank" rel="noopener"><i class="bi bi-steam" aria-hidden="true"></i> Ver en Workshop <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i></a>' +
+          '<a class="skin-workshop" href="' + escapar(s.workshop) + '" target="_blank" rel="noopener" title="¿Te gusta? ¡Vota por ella en el Workshop!"><i class="bi bi-steam" aria-hidden="true"></i> Ver en Workshop <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i></a>' +
+          '<p class="skin-votar"><i class="bi bi-hand-thumbs-up" aria-hidden="true"></i> ¿Te gusta? ¡Vota por ella en el Workshop!</p>' +
           '<div class="skin-compra">' +
             '<span class="skin-precio">' + dinero(PRECIO_SUELTA) + "</span>" +
             '<button class="btn-agregar" type="button" data-accion="agregar"></button>' +
@@ -800,8 +801,44 @@
     steamid: $("#dato-steamid"),
     discord: $("#dato-discord")
   };
+  const casillaTerminos = $("#dato-terminos");
   let intentoEnvio = false;
   let ultimaOrden = null;
+
+  // Términos de donación: casilla obligatoria para descargar la orden
+  function validarTerminos() {
+    const ok = casillaTerminos.checked;
+    $("#casilla-terminos").classList.toggle("invalido", !ok);
+    casillaTerminos.setAttribute("aria-invalid", ok ? "false" : "true");
+    $("#error-terminos").textContent = ok ? "" : "Debes aceptar los términos de donación para descargar tu orden.";
+    return ok;
+  }
+
+  casillaTerminos.addEventListener("change", () => {
+    if (intentoEnvio || $("#casilla-terminos").classList.contains("invalido")) validarTerminos();
+  });
+
+  // El enlace abre el mismo modal de js/terminos.js. Bootstrap no apila modales,
+  // así que se oculta el pedido, se muestran los términos y luego vuelve el pedido.
+  $("#ver-terminos-pedido").addEventListener("click", (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    if (!window.TrustMeTerminos) return;
+    const instanciaPedido = window.bootstrap.Modal.getOrCreateInstance(modalPedido);
+    modalPedido.addEventListener("hidden.bs.modal", () => {
+      window.TrustMeTerminos.abrir({
+        alAceptar: () => {
+          casillaTerminos.checked = true;
+          validarTerminos();
+        },
+        alCerrar: () => {
+          modalPedido.addEventListener("shown.bs.modal", () => casillaTerminos.focus(), { once: true });
+          instanciaPedido.show();
+        }
+      });
+    }, { once: true });
+    instanciaPedido.hide();
+  });
 
   function validarCampo(clave) {
     const valor = campos[clave].value.trim();
@@ -867,6 +904,8 @@
       $("#error-" + c).textContent = "";
     });
     intentoEnvio = false;
+    $("#casilla-terminos").classList.remove("invalido");
+    $("#error-terminos").textContent = "";
     formPedido.hidden = false;
     confirmacion.hidden = true;
     $("#modal-pedido-titulo").textContent = "Tus datos";
@@ -881,10 +920,15 @@
     e.preventDefault();
     intentoEnvio = true;
     const ok = ["nombre", "steamid", "discord"].map(validarCampo).every(Boolean);
+    const terminosOk = validarTerminos();
     if (!ok) {
       const primero = Object.keys(campos).find((c) => campos[c].classList.contains("invalido"));
       if (primero) campos[primero].focus();
       if (primero === "steamid") $("#ayuda-steamid").open = true;
+      return;
+    }
+    if (!terminosOk) {
+      casillaTerminos.focus();
       return;
     }
     const datos = {
@@ -901,7 +945,8 @@
       sueltas: carrito.sueltas.map((id) => porId.get(id)),
       packs: carrito.packs.map((p) => ({ categoria: p.categoria, tamano: p.tamano, precio: infoTamano(p.tamano).precio, skins: p.skins.map((id) => porId.get(id)) })),
       total: totales().total,
-      ahorro: totales().ahorro
+      ahorro: totales().ahorro,
+      terminos: true
     };
     descargarOrden(orden, true);
   });
@@ -1235,7 +1280,7 @@
     fuente("normal", 9.5);
     const lineasPasos = pasos.map((p) => doc.splitTextToSize(p, ANCHO - 22));
     const altoPasos = 15 + lineasPasos.reduce((n, l) => n + l.length * 4.6 + 1.8, 0);
-    espacio(altoPasos + 14);
+    espacio(altoPasos + 19); // pasos + nota + línea de términos
     y += 7;
     fill([255, 255, 255]);
     draw([196, 168, 255]);
@@ -1261,7 +1306,13 @@
     fuente("italic", 9);
     color(C.gris);
     doc.text("Este documento es solo una orden de pedido, no un comprobante de pago.", AN / 2, y, { align: "center" });
-    y += 6;
+    y += 4.5;
+    if (orden.terminos) {
+      fuente("normal", 8);
+      doc.text("El jugador aceptó los términos de donación de TrustMe.", AN / 2, y, { align: "center" });
+      y += 4.5;
+    }
+    y += 1.5;
 
     /* Bloque para el staff */
     const comandos = [];

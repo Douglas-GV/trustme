@@ -2315,6 +2315,246 @@ code {
   letter-spacing: 0.02em;
 }
 
+/* ---------- Modales (tienda y términos de donación) ---------- */
+.modal-tm .modal-content {
+  position: relative;
+  background: var(--color-fondo-2);
+  border: 1px solid var(--color-borde);
+  border-radius: 20px;
+  color: var(--color-texto);
+  box-shadow: 0 40px 80px -30px rgba(0, 0, 0, 0.9), 0 0 0 1px rgba(155, 92, 255, 0.15);
+  overflow: hidden;
+}
+
+.modal-tm .modal-header,
+.modal-tm .modal-footer {
+  border-color: var(--color-borde);
+}
+
+.modal-tm .modal-header {
+  justify-content: space-between;
+}
+
+.modal-tm .modal-header {
+  padding: 1.1rem 1.4rem;
+  gap: 1rem;
+}
+
+@media (max-width: 575.98px) {
+  .modal-tm .modal-fullscreen-sm-down .modal-content {
+    border-radius: 0;
+    border: 0;
+  }
+}
+
+.modal-tm .modal-title {
+  font-size: 1.7rem;
+  text-transform: uppercase;
+  margin: 0;
+}
+
+.modal-tm .modal-body {
+  padding: 1.4rem;
+}
+
+.modal-backdrop.show {
+  opacity: 0.75;
+}
+
+.btn-cerrar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid var(--color-borde);
+  background: var(--color-superficie);
+  color: var(--color-texto);
+  cursor: pointer;
+  transition: border-color var(--transicion), background-color var(--transicion);
+}
+
+.btn-cerrar:hover {
+  border-color: var(--color-magenta);
+  background: rgba(214, 92, 245, 0.1);
+}
+
+/* ---------- Términos de donación (js/terminos.js) ---------- */
+.modal-terminos .modal-dialog {
+  max-width: 640px;
+}
+
+.modal-terminos .modal-title {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.modal-terminos .modal-title i {
+  font-size: 0.85em;
+  color: var(--color-dorado);
+}
+
+.terminos-intro {
+  color: var(--color-texto);
+  margin-bottom: 1.25rem;
+}
+
+.terminos-lista {
+  list-style: none;
+  counter-reset: termino;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 0.75rem;
+}
+
+.terminos-lista li {
+  counter-increment: termino;
+  position: relative;
+  padding: 0.85rem 1rem 0.85rem 3.3rem;
+  border-radius: var(--radio-sm);
+  border: 1px solid var(--color-borde);
+  background: var(--color-superficie);
+  color: var(--color-texto-suave);
+  font-size: 0.95rem;
+}
+
+.terminos-lista li::before {
+  content: counter(termino);
+  position: absolute;
+  left: 0.9rem;
+  top: 0.85rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.7rem;
+  height: 1.7rem;
+  border-radius: 50%;
+  background: var(--degradado-boton);
+  color: #fff;
+  font-family: var(--fuente-titulos);
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+
+.terminos-lista strong {
+  color: var(--color-texto);
+}
+
+.terminos-reglas {
+  margin: 1.1rem 0 0;
+  font-size: 0.85rem;
+  text-align: center;
+}
+
+.modal-terminos .modal-footer {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.9rem;
+  padding: 1rem 1.4rem 1.2rem;
+}
+
+.modal-terminos .modal-footer > * {
+  margin: 0;
+}
+
+.terminos-botones {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.6rem;
+}
+
+.terminos-botones .btn-tm:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+@media (max-width: 575.98px) {
+  .terminos-botones {
+    flex-direction: column-reverse;
+  }
+
+  .terminos-botones .btn-tm {
+    width: 100%;
+  }
+}
+
+/* Casilla de aceptación (modal y formulario de la tienda) */
+.casilla-tm {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  margin: 0;
+  padding: 0.75rem 0.9rem;
+  border-radius: var(--radio-sm);
+  border: 1px solid var(--color-borde);
+  background: var(--color-superficie);
+  color: var(--color-texto);
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color var(--transicion), background-color var(--transicion);
+}
+
+.casilla-tm:hover {
+  border-color: rgba(155, 92, 255, 0.55);
+}
+
+.casilla-tm:has(input:checked) {
+  border-color: rgba(155, 92, 255, 0.7);
+  background: rgba(122, 44, 255, 0.1);
+}
+
+.casilla-tm.invalido {
+  border-color: #ff6b6b;
+  box-shadow: 0 0 0 3px rgba(255, 107, 107, 0.15);
+}
+
+.casilla-tm input {
+  flex-shrink: 0;
+  width: 1.25rem;
+  height: 1.25rem;
+  margin: 0.1rem 0 0;
+  accent-color: var(--color-violeta);
+  cursor: pointer;
+}
+
+.casilla-tm input:focus-visible {
+  outline: 2px solid var(--color-magenta);
+  outline-offset: 2px;
+}
+
+/* Botón con aspecto de enlace ("Ver términos de donación") */
+.enlace-terminos {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-azul);
+  font: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.enlace-terminos:hover {
+  color: var(--color-magenta);
+}
+
+.donar-terminos {
+  margin: 1.5rem 0 0;
+  text-align: center;
+  font-size: 0.95rem;
+}
+
 /* ---------- Barra de progreso de lectura ---------- */
 .barra-progreso {
   position: fixed;
