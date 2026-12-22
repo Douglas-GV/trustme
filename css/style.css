@@ -2599,3 +2599,63 @@ code {
     display: none;
   }
 }
+
+/* =========================================================
+   ESCENAS 3D (js/escenas3d.js)
+   Solo se muestran si el navegador soporta WebGL (clase .con-3d).
+   ========================================================= */
+.escena-3d { position: relative; display: none; }
+.con-3d .escena-3d { display: block; }
+.escena-3d canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+
+/* Hero: chatarra flotando detrás del texto, más tenue en el centro */
+.con-3d .escena-hero {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.8;
+  -webkit-mask-image: radial-gradient(ellipse 60% 55% at 50% 50%, transparent 0%, transparent 30%, rgba(0, 0, 0, 0.4) 55%, #000 85%);
+          mask-image: radial-gradient(ellipse 60% 55% at 50% 50%, transparent 0%, transparent 30%, rgba(0, 0, 0, 0.4) 55%, #000 85%);
+}
+
+/* Objetivo: la base reemplaza la imagen del logo */
+.escena-base { width: 100%; max-width: 480px; aspect-ratio: 1 / 1; margin: 0 auto; }
+.con-3d .objetivo-imagen { display: none; }
+
+.escena-chip {
+  position: absolute;
+  left: 50%;
+  bottom: 4%;
+  z-index: 1;
+  transform: translateX(-50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.4rem 1rem;
+  border-radius: 999px;
+  background: rgba(17, 18, 22, 0.8);
+  border: 1px solid var(--color-borde);
+  color: var(--color-texto);
+  font: 700 0.95rem/1 "Barlow Condensed", sans-serif;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  backdrop-filter: blur(6px);
+}
+.escena-chip::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--color-fuego);
+  box-shadow: 0 0 10px currentColor;
+}
+.escena-chip[data-nivel="0"]::before { background: #b07a4a; }
+.escena-chip[data-nivel="1"]::before { background: #a7adba; }
+.escena-chip[data-nivel="2"]::before { background: #c8642e; }
+.escena-chip[data-nivel="3"]::before { background: var(--color-azul); }
+
+/* Horarios y Cómo unirse: escenario centrado bajo el título */
+.escena-puerta { height: clamp(240px, 32vw, 340px); max-width: 720px; margin: 0 auto 1.5rem; }
+.escena-airdrop { height: clamp(280px, 36vw, 400px); max-width: 720px; margin: 0 auto 1.5rem; }

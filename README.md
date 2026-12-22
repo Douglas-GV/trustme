@@ -13,6 +13,7 @@ staff.html        Apartado de admins (contenido cifrado con contraseña)
 404.html          Página de error
 css/style.css     Estilos (los colores están arriba, en :root)
 js/main.js        Navegación, animaciones, copiar, contadores, buscadores y reglas (acordeón y links #regla-N)
+js/escenas3d.js   Escenas 3D del inicio (ítems flotando, base, puerta de raids y airdrop) con three.js
 js/staff.js       Descifrado del apartado staff
 css/tienda.css    Estilos de la tienda
 js/tienda.js      Lógica de la tienda (filtros, packs, carrito, PDF)
@@ -20,7 +21,7 @@ data/skins-lista.json  Lista de skins que mantienes a mano
 data/skins.json   Catálogo que lee la tienda (lo genera el script, no lo edites)
 scripts/actualizar-skins.mjs  Script que arma data/skins.json con datos de Steam
 servidor/         NO se sube a GitHub (comandos /skin add para pegar en el juego)
-img/              Logo, header y favicon
+img/              Logo, header y favicon (img/items/: íconos de ítems para las escenas 3D)
 privado/          NO se sube a GitHub (contenido del staff en texto plano + herramienta de cifrado)
 netlify.toml      Configuración de Netlify
 robots.txt        Indica a Google que no indexe staff.html
