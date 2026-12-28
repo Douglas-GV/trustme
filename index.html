@@ -40,7 +40,7 @@
   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" integrity="sha384-XGjxtQfXaH2tnPFa9x+ruJTuLE3Aa6LhHSWRr1XeTyhezb4abCG4ccI5AkVDxqC+" crossorigin="anonymous" rel="stylesheet">
 
   <!-- Estilos propios -->
-  <link href="css/style.css?v=7" rel="stylesheet">
+  <link href="css/style.css?v=8" rel="stylesheet">
 </head>
 <body data-bs-theme="dark">
 
@@ -173,7 +173,7 @@
             <p class="objetivo-texto">
               TrustMe es Rust en español pensado para quienes <strong>trabajan o estudian</strong>.
               Una experiencia <strong>vanilla mejorada</strong>: la esencia de Rust de siempre, solo con
-              ajustes de calidad de vida.
+              ajustes de calidad de vida. <a href="#mods">Ver todos los mods →</a>
             </p>
             <p class="objetivo-texto">
               Juega unas horas por la noche y el fin de semana sin volver a una base vacía después del trabajo
@@ -289,164 +289,54 @@
       </div>
     </section>
 
-    <!-- ========== MODS DEL SERVIDOR ========== -->
+    <!-- ========== MODS DEL SERVIDOR ==========
+         Las tarjetas salen de data/mods.json (js/mods.js).
+         Para agregar un mod, agrega una entrada en ese archivo. -->
     <section class="seccion" id="mods" aria-labelledby="titulo-mods">
       <div class="container">
         <div class="text-center revelar">
           <span class="etiqueta-seccion">Mods del servidor</span>
           <h2 class="titulo-seccion" id="titulo-mods">Vanilla, pero <span class="texto-neon">mejorado</span></h2>
-          <p class="intro-seccion">Sistemas hechos para que el servidor sea justo, sano y divertido.</p>
+          <p class="intro-seccion">
+            La esencia de Rust no cambia. Todos nuestros mods son de calidad de vida: solo mejoran tu experiencia.
+            <strong class="texto-dorado">Nada de pay to win.</strong>
+          </p>
         </div>
 
+        <div class="mods-grupo revelar">
+          <h3>Creados por la comunidad</h3>
+          <p>Hechos por otros creadores, a quienes les damos todo el crédito. Entra a la página de cada mod para descargarlo o dejarle un comentario a su autor.</p>
+        </div>
+        <div class="row g-3 g-md-4" id="mods-comunidad">
+          <noscript><p class="text-center">Activa JavaScript para ver la lista de mods.</p></noscript>
+        </div>
+
+        <div class="mods-grupo revelar">
+          <h3>Creados por <span class="texto-neon">TrustMe</span></h3>
+          <p>Hechos por nosotros desde cero, pensados para este servidor.</p>
+        </div>
+        <div class="row g-3 g-md-4" id="mods-trustme"></div>
+
+        <div class="mods-grupo revelar">
+          <h3>Un servidor cuidado</h3>
+        </div>
         <div class="row g-3 g-md-4">
-          <!-- 1 -->
-          <div class="col-md-6 col-lg-4 revelar">
+          <div class="col-md-6 revelar">
             <article class="tarjeta tarjeta-hover tarjeta-mod">
-              <span class="mod-numero">01</span>
-              <span class="icono-tarjeta icono-fuego"><i class="bi bi-calendar-week" aria-hidden="true"></i></span>
-              <h3>Raids solo fin de semana</h3>
-              <p>Bases con TC protegidas de lunes a viernes. Anuncio en pantalla con sonido cuando se abren y se cierran las raids, e indicador fijo <strong>RAIDS ON / OFF</strong> (se oculta con <code>/raidhud</code>). Contador de raids por equipo (<strong>máximo 2 por día</strong>) con <code>/raid</code>: una raid cuenta cuando se rompe la primera pieza de una base. El domingo a las 00:00 sale un anuncio de nuevo día de raids, y al cerrar las raids recibes el resumen de tu fin de semana.</p>
+              <header class="mod-cabecera">
+                <img class="mod-icono" src="img/mods/trustme-moderacion.svg" alt="" width="60" height="60" loading="lazy">
+                <h4>Moderación del staff</h4>
+              </header>
+              <p>El staff cuenta con herramientas de moderación que le permiten ver lo que pasa en el servidor y actuar rápido ante cualquier conducta indebida. Si alguien rompe las reglas, nos vamos a enterar.</p>
             </article>
           </div>
-          <!-- 2 -->
-          <div class="col-md-6 col-lg-4 revelar retraso-05">
+          <div class="col-md-6 revelar retraso-05">
             <article class="tarjeta tarjeta-hover tarjeta-mod">
-              <span class="mod-numero">02</span>
-              <span class="icono-tarjeta icono-dorado"><i class="bi bi-bar-chart-line" aria-hidden="true"></i></span>
-              <h3>Ranking del wipe</h3>
-              <p>Tus estadísticas, "Los mejores" y Top 30 con <code>/pr</code>: kills, headshots, kill más lejana, K/D, farmeo, helis derribados, pesca, construcción, horas jugadas y más.</p>
-            </article>
-          </div>
-          <!-- 3 -->
-          <div class="col-md-6 col-lg-4 revelar retraso-10">
-            <article class="tarjeta tarjeta-hover tarjeta-mod">
-              <span class="mod-numero">03</span>
-              <span class="icono-tarjeta icono-dorado"><i class="bi bi-award" aria-hidden="true"></i></span>
-              <h3>Títulos en el chat</h3>
-              <p>El mejor de cada categoría lleva su título en el chat y recibe el <strong>rol en Discord</strong>.</p>
-              <ul class="lista-titulos" aria-label="Títulos disponibles">
-                <li>Asesino</li><li>Intocable</li><li>Francotirador</li><li>Tirador</li>
-                <li>Cazahelis</li><li>Rompetanques</li><li>Farmeador</li><li>Arquitecto</li>
-                <li>Pescador</li><li>Cazador</li><li>Veterano</li>
-              </ul>
-            </article>
-          </div>
-          <!-- 4 -->
-          <div class="col-md-6 col-lg-4 revelar">
-            <article class="tarjeta tarjeta-hover tarjeta-mod">
-              <span class="mod-numero">04</span>
-              <span class="icono-tarjeta icono-dorado"><i class="bi bi-trophy" aria-hidden="true"></i></span>
-              <h3>Ranking en vivo y Salón de la Fama</h3>
-              <p>El ranking se actualiza solo en Discord, y los ganadores de cada wipe quedan en el <strong>Salón de la Fama</strong>.</p>
-            </article>
-          </div>
-          <!-- 5 -->
-          <div class="col-md-6 col-lg-4 revelar retraso-05">
-            <article class="tarjeta tarjeta-hover tarjeta-mod">
-              <span class="mod-numero">05</span>
-              <span class="icono-tarjeta"><i class="bi bi-clock-history" aria-hidden="true"></i></span>
-              <h3>Top de horas</h3>
-              <p>Con <code>/top</code> ves quién ha jugado más este wipe. El tiempo AFK no cuenta.</p>
-            </article>
-          </div>
-          <!-- 6 -->
-          <div class="col-md-6 col-lg-4 revelar retraso-10">
-            <article class="tarjeta tarjeta-hover tarjeta-mod">
-              <span class="mod-numero">06</span>
-              <span class="icono-tarjeta"><i class="bi bi-patch-check" aria-hidden="true"></i></span>
-              <h3>Verificación con Discord</h3>
-              <p>Cuentas reales y menos tramposos. Con <code>/auth</code> se abre una ventana con tu código: envíaselo por mensaje privado al bot <strong>TrustMe</strong> en Discord. Las instrucciones están en el canal <strong>#verificacion</strong>.</p>
-            </article>
-          </div>
-          <!-- 7 -->
-          <div class="col-md-6 col-lg-4 revelar">
-            <article class="tarjeta tarjeta-hover tarjeta-mod">
-              <span class="mod-numero">07</span>
-              <span class="icono-tarjeta"><i class="bi bi-shield-exclamation" aria-hidden="true"></i></span>
-              <h3>Anticheat propio</h3>
-              <p>Detecta movimientos y disparos imposibles y avisa al staff al instante. Reporta con <strong>F7</strong> o en Discord.</p>
-            </article>
-          </div>
-          <!-- 8 -->
-          <div class="col-md-6 col-lg-4 revelar retraso-05">
-            <article class="tarjeta tarjeta-hover tarjeta-mod">
-              <span class="mod-numero">08</span>
-              <span class="icono-tarjeta"><i class="bi bi-person-plus" aria-hidden="true"></i></span>
-              <h3>Busco equipo</h3>
-              <p>Los mensajes de <strong>#reclutamiento</strong> en Discord aparecen en el chat del juego para encontrar equipo fácil (se ocultan con <code>/hidedc</code>).</p>
-            </article>
-          </div>
-          <!-- 9 -->
-          <div class="col-md-6 col-lg-4 revelar retraso-10">
-            <article class="tarjeta tarjeta-hover tarjeta-mod">
-              <span class="mod-numero">09</span>
-              <span class="icono-tarjeta"><i class="bi bi-layers" aria-hidden="true"></i></span>
-              <h3>Blueprints de equipo</h3>
-              <p>Comparte blueprints con los compañeros de tu equipo que estén conectados.</p>
-            </article>
-          </div>
-          <!-- 10 -->
-          <div class="col-md-6 col-lg-4 revelar">
-            <article class="tarjeta tarjeta-hover tarjeta-mod">
-              <span class="mod-numero">10</span>
-              <span class="icono-tarjeta"><i class="bi bi-crosshair" aria-hidden="true"></i></span>
-              <h3>Kill feed</h3>
-              <p>Mira quién mató a quién en pantalla. Actívalo o desactívalo con <code>/feed</code>.</p>
-            </article>
-          </div>
-          <!-- 11 -->
-          <div class="col-md-6 col-lg-4 revelar retraso-05">
-            <article class="tarjeta tarjeta-hover tarjeta-mod">
-              <span class="mod-numero">11</span>
-              <span class="icono-tarjeta"><i class="bi bi-flag" aria-hidden="true"></i></span>
-              <h3>Clanes nativos</h3>
-              <p>Clanes de hasta 8 jugadores (2 equipos de 4), con reglas claras.</p>
-            </article>
-          </div>
-          <!-- 12 -->
-          <div class="col-md-6 col-lg-4 revelar retraso-10">
-            <article class="tarjeta tarjeta-hover tarjeta-mod">
-              <span class="mod-numero">12</span>
-              <span class="icono-tarjeta"><i class="bi bi-broadcast" aria-hidden="true"></i></span>
-              <h3>Reinicios suaves y estado</h3>
-              <p>Reinicios con aviso previo, y el estado del servidor en Discord: en línea, jugadores y próximo wipe.</p>
-            </article>
-          </div>
-          <!-- 13 -->
-          <div class="col-md-6 col-lg-4 revelar">
-            <article class="tarjeta tarjeta-hover tarjeta-mod">
-              <span class="mod-numero">13</span>
-              <span class="icono-tarjeta"><i class="bi bi-info-circle" aria-hidden="true"></i></span>
-              <h3>Info y bot de ayuda</h3>
-              <p>Panel de información con <code>/info</code> y bot en el chat: <code>!rules</code>, <code>!verificar</code>, <code>!discord</code>, <code>!website</code>, <code>!ranking</code>, <code>!raid</code>, <code>!skin</code>, <code>!tienda</code> y <code>!gacha</code>.</p>
-            </article>
-          </div>
-          <!-- 14 -->
-          <div class="col-md-6 col-lg-4 revelar retraso-05">
-            <article class="tarjeta tarjeta-hover tarjeta-mod">
-              <span class="mod-numero">14</span>
-              <span class="icono-tarjeta"><i class="bi bi-person-x" aria-hidden="true"></i></span>
-              <h3>Filtro de cuentas</h3>
-              <p>Protege al servidor de cuentas sospechosas, nuevas o baneadas.</p>
-            </article>
-          </div>
-          <!-- 15 -->
-          <div class="col-md-6 col-lg-4 revelar retraso-10">
-            <article class="tarjeta tarjeta-hover tarjeta-mod">
-              <span class="mod-numero">15</span>
-              <span class="icono-tarjeta"><i class="bi bi-palette2" aria-hidden="true"></i></span>
-              <h3>Skins de TrustMe</h3>
-              <p>Personaliza tus armas, ropa y base con skins de la comunidad del Steam Workshop. Solo estéticas, cero ventaja, y tuyas para siempre aunque se wipee el servidor. Escribe <code>/skin</code> en el juego, mete tu ítem en la caja y elige la skin.</p>
-              <a class="btn-tm btn-contorno btn-tm-sm mt-1" href="tienda.html"><i class="bi bi-bag" aria-hidden="true"></i> Ver tienda</a>
-            </article>
-          </div>
-          <!-- 16 -->
-          <div class="col-md-6 col-lg-4 revelar">
-            <article class="tarjeta tarjeta-hover tarjeta-mod">
-              <span class="mod-numero">16</span>
-              <span class="icono-tarjeta"><i class="bi bi-dice-5" aria-hidden="true"></i></span>
-              <h3>Gacha de skins</h3>
-              <p>Cada 5 horas jugadas en el wipe ganas un giro gratis (máximo 5 por wipe; el tiempo AFK no cuenta). Cada giro te da una skin al azar que todavía no tienes y es tuya para siempre, aunque se wipee el servidor. Los giros sin usar se pierden con el wipe. Escribe <code>/gacha</code> en el juego.</p>
+              <header class="mod-cabecera">
+                <img class="mod-icono" src="img/mods/trustme-proteccion.svg" alt="" width="60" height="60" loading="lazy">
+                <h4>Protección del servidor</h4>
+              </header>
+              <p>Protección propia contra trampas y filtros de cuentas sospechosas.</p>
             </article>
           </div>
         </div>
@@ -1204,6 +1094,7 @@
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
   <script src="js/main.js?v=6"></script>
+  <script src="js/mods.js?v=1"></script>
   <!-- Escenas 3D (three.js). Si no carga, el sitio funciona igual. -->
   <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js" integrity="sha384-CI3ELBVUz9XQO+97x6nwMDPosPR5XvsxW2ua7N1Xeygeh1IxtgqtCkGfQY9WWdHu" crossorigin="anonymous"></script>
   <script src="js/escenas3d.js?v=5"></script>

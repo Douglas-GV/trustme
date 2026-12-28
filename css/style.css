@@ -689,40 +689,124 @@ code {
   font-size: 0.97rem;
 }
 
-/* ---------- Mods ---------- */
-.mod-numero {
-  position: absolute;
-  top: 1.25rem;
-  right: 1.4rem;
-  font-family: var(--fuente-titulos);
-  font-weight: 700;
-  font-size: 1rem;
-  color: var(--color-texto-tenue);
-  letter-spacing: 0.1em;
+/* ---------- Mods (tarjetas creadas por js/mods.js) ---------- */
+.mods-grupo {
+  max-width: 720px;
+  margin: 3.5rem auto 1.75rem;
+  text-align: center;
+}
+
+.mods-grupo h3 {
+  font-size: clamp(1.8rem, 4vw, 2.4rem);
+  margin-bottom: 0.4rem;
+}
+
+.mods-grupo p {
+  margin-bottom: 0;
+}
+
+.tarjeta-mod {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.85rem;
+  padding: 1.5rem;
 }
 
 .tarjeta-mod p {
   font-size: 0.97rem;
+  margin-bottom: 0;
 }
 
-/* Lista de títulos del chat */
-.lista-titulos {
+.mod-cabecera {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+}
+
+.mod-cabecera h4 {
+  font-size: 1.45rem;
+  line-height: 1.1;
+  margin-bottom: 0;
+}
+
+/* Fondo claro: algunos íconos son oscuros y transparentes */
+.mod-icono {
+  flex-shrink: 0;
+  width: 60px;
+  height: 60px;
+  object-fit: cover;
+  border-radius: 13px;
+  background: #dfe3ec;
+}
+
+.mod-icono[src$=".svg"] {
+  background: none;
+}
+
+.tarjeta-mod .mod-autor {
+  margin-top: 0.2rem;
+  font-size: 0.88rem;
+  color: var(--color-texto-tenue);
+}
+
+.tarjeta-mod .mod-mejora {
+  display: flex;
+  gap: 0.55rem;
+  color: var(--color-texto);
+}
+
+.mod-mejora .bi {
+  color: var(--color-magenta);
+}
+
+.mod-adaptado {
+  width: 100%;
+  padding: 0.7rem 0.9rem;
+  border-left: 3px solid var(--color-violeta);
+  border-radius: 0 var(--radio-sm) var(--radio-sm) 0;
+  background: rgba(122, 44, 255, 0.1);
+}
+
+.mod-adaptado strong {
+  font-size: 0.85rem;
+  color: #c9b6ff;
+}
+
+.mod-adaptado p {
+  font-size: 0.92rem;
+}
+
+.mod-comandos {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.35rem;
-  list-style: none;
-  padding: 0;
-  margin: 0.9rem 0 0;
+  gap: 0.4rem;
 }
 
-.lista-titulos li {
-  font-size: 0.8rem;
-  font-weight: 600;
-  padding: 0.15rem 0.55rem;
-  border-radius: 999px;
-  color: var(--color-dorado);
-  border: 1px solid rgba(217, 180, 74, 0.35);
-  background: rgba(217, 180, 74, 0.07);
+.mod-comando {
+  padding: 0.3rem 0.65rem;
+  border-radius: 8px;
+  border: 1px solid var(--color-borde);
+  background: var(--color-superficie-2);
+  color: #c9b6ff;
+  font-family: ui-monospace, "Cascadia Code", Consolas, monospace;
+  font-size: 0.88rem;
+  font-weight: 700;
+  transition: border-color var(--transicion);
+}
+
+.mod-comando:hover {
+  border-color: rgba(155, 92, 255, 0.55);
+}
+
+.mod-comando .bi {
+  font-size: 0.8em;
+  color: var(--color-texto-tenue);
+}
+
+/* El botón queda siempre abajo, alineado entre tarjetas */
+.mod-enlace {
+  margin-top: auto;
 }
 
 /* ---------- Raids y wipes ---------- */

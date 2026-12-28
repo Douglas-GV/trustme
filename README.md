@@ -19,9 +19,11 @@ css/tienda.css    Estilos de la tienda
 js/tienda.js      Lógica de la tienda (filtros, packs, carrito, PDF)
 data/skins-lista.json  Lista de skins que mantienes a mano
 data/skins.json   Catálogo que lee la tienda (lo genera el script, no lo edites)
+js/mods.js        Crea las tarjetas de la sección de mods
+data/mods.json    Lista de mods del servidor (se edita a mano)
 scripts/actualizar-skins.mjs  Script que arma data/skins.json con datos de Steam
 servidor/         NO se sube a GitHub (comandos /skin add para pegar en el juego)
-img/              Logo, header y favicon (img/items/: íconos de ítems para las escenas 3D)
+img/              Logo, header y favicon (img/items/: íconos de ítems para las escenas 3D; img/mods/: íconos de los mods)
 privado/          NO se sube a GitHub (contenido del staff en texto plano + herramienta de cifrado)
 netlify.toml      Configuración de Netlify
 robots.txt        Indica a Google que no indexe staff.html
@@ -193,6 +195,32 @@ Ese archivo lo genera un script a partir de tu lista. Necesitas [Node.js](https:
 El jugador manda por ticket su comprobante y el PDF. Al final del PDF hay un bloque **PARA EL STAFF** con
 un comando por skin (`oxide.grant user <SteamID64> skins.<id>`). Verifica el pago y pega esos comandos
 en la consola del servidor o en F1. El jugador las ve escribiendo `/skin` en el juego.
+
+---
+
+## 8. Agregar o quitar mods
+
+La sección de mods del inicio se arma sola con `data/mods.json`. Para agregar un mod, copia una entrada y cámbiala
+(las tarjetas salen en el mismo orden del archivo):
+
+```json
+{
+  "grupo": "comunidad",
+  "nombre": "Nombre del mod",
+  "autor": "Creador",
+  "icono": "img/mods/nombre-del-mod.png",
+  "enlace": "https://umod.org/plugins/nombre-del-mod",
+  "descripcion": "Qué hace, en 1 o 2 líneas.",
+  "mejora": "Cómo mejora la experiencia, en 1 línea.",
+  "adaptado": "Lo que cambiamos en TrustMe.",
+  "comandos": ["/comando"]
+}
+```
+
+- `grupo`: `"comunidad"` o `"trustme"`; decide en qué parte sale la tarjeta.
+- `icono`: guarda la imagen en `img/mods/` (no la enlaces desde otra web). Si lo dejas en `""`, sale un engranaje genérico.
+- `enlace`, `adaptado` y `comandos` son opcionales: con `""` o `[]` esa parte no aparece.
+  El texto del botón ("Ver en uMod", "Ver en Codefling"…) sale solo según el enlace.
 
 ---
 
