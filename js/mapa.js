@@ -83,7 +83,7 @@
       item.textContent = nombre;
       el("mapa-monumentos").appendChild(item);
     });
-    el("mapa-total").textContent = total;
+    el("mapa-total").textContent = nombres.length + (nombres.length === 1 ? " tipo" : " tipos") + " · " + total + " en total";
     el("mapa-bloque-monumentos").hidden = false;
   }
 
