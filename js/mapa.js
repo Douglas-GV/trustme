@@ -25,7 +25,7 @@
   /* ---------- Imagen ---------- */
   // Sin imagen (o si no carga): caja de aviso, con el botón de RustMaps adentro
   function sinImagen(texto) {
-    el("mapa-enlace-imagen").hidden = true;
+    el("mapa-abrir").hidden = true;
     el("mapa-aviso-texto").textContent = texto;
     el("mapa-aviso").appendChild(el("mapa-rustmaps"));
     el("mapa-aviso").hidden = false;
@@ -40,10 +40,33 @@
     const imagen = el("mapa-imagen");
     imagen.addEventListener("error", () => sinImagen(pronto), { once: true });
     imagen.src = url;
-    el("mapa-enlace-imagen").href = url;
-    el("mapa-enlace-imagen").hidden = false;
+    el("mapa-imagen-grande").src = url;
+    el("mapa-abrir").hidden = false;
     el("mapa-aviso").hidden = true;
   }
+
+  /* ---------- Mapa en grande: clic para acercar o alejar ---------- */
+  function ponerZoom(activo) {
+    el("mapa-zoom").classList.toggle("acercado", activo);
+    el("mapa-zoom").setAttribute("aria-pressed", String(activo));
+  }
+
+  el("mapa-zoom").addEventListener("click", (evento) => {
+    const visor = el("mapa-visor");
+    const imagen = el("mapa-imagen-grande");
+    const antes = imagen.getBoundingClientRect();
+    // Punto del mapa donde se hizo clic (0 a 1); con teclado, el centro
+    const conMouse = evento.detail > 0 && antes.width > 0;
+    const x = conMouse ? (evento.clientX - antes.left) / antes.width : 0.5;
+    const y = conMouse ? (evento.clientY - antes.top) / antes.height : 0.5;
+    ponerZoom(!el("mapa-zoom").classList.contains("acercado"));
+    // Deja ese punto en el centro de la ventana
+    const caja = visor.getBoundingClientRect();
+    const despues = imagen.getBoundingClientRect();
+    visor.scrollLeft += despues.left + despues.width * x - (caja.left + caja.width / 2);
+    visor.scrollTop += despues.top + despues.height * y - (caja.top + caja.height / 2);
+  });
+  el("modal-mapa").addEventListener("hidden.bs.modal", () => ponerZoom(false));
 
   /* ---------- Datos ---------- */
   function pintarDatos(mapa) {

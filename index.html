@@ -40,7 +40,7 @@
   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" integrity="sha384-XGjxtQfXaH2tnPFa9x+ruJTuLE3Aa6LhHSWRr1XeTyhezb4abCG4ccI5AkVDxqC+" crossorigin="anonymous" rel="stylesheet">
 
   <!-- Estilos propios -->
-  <link href="css/style.css?v=9" rel="stylesheet">
+  <link href="css/style.css?v=10" rel="stylesheet">
 </head>
 <body data-bs-theme="dark">
 
@@ -405,10 +405,10 @@
         <div class="row g-4">
           <!-- Imagen, o aviso si todavía no hay -->
           <div class="col-lg-7 revelar">
-            <a class="mapa-marco" id="mapa-enlace-imagen" target="_blank" rel="noopener" aria-label="Abrir la imagen del mapa en grande (se abre en otra pestaña)" hidden>
+            <button class="mapa-marco" id="mapa-abrir" type="button" data-bs-toggle="modal" data-bs-target="#modal-mapa" aria-label="Ver el mapa en grande" hidden>
               <img id="mapa-imagen" alt="Mapa actual del servidor TrustMe">
               <span class="mapa-ampliar" aria-hidden="true"><i class="bi bi-arrows-fullscreen"></i> Ver en grande</span>
-            </a>
+            </button>
             <div class="tarjeta mapa-aviso" id="mapa-aviso">
               <i class="bi bi-map" aria-hidden="true"></i>
               <p id="mapa-aviso-texto">Cargando el mapa…</p>
@@ -1149,6 +1149,23 @@
     </div>
   </footer>
 
+  <!-- Mapa en grande. No se enlaza a la imagen: RustMaps obliga a descargarla. -->
+  <div class="modal fade modal-tm" id="modal-mapa" tabindex="-1" aria-labelledby="modal-mapa-titulo" aria-hidden="true">
+    <div class="modal-dialog modal-fullscreen">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 class="modal-title" id="modal-mapa-titulo">Mapa actual</h2>
+          <button type="button" class="btn-cerrar" data-bs-dismiss="modal" aria-label="Cerrar"><i class="bi bi-x-lg" aria-hidden="true"></i></button>
+        </div>
+        <div class="modal-body mapa-visor" id="mapa-visor">
+          <button class="mapa-zoom" id="mapa-zoom" type="button" aria-pressed="false" aria-label="Acercar el mapa">
+            <img id="mapa-imagen-grande" alt="Mapa actual del servidor TrustMe">
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- Botón volver arriba -->
   <button class="volver-arriba" id="volver-arriba" type="button" aria-label="Volver arriba">
     <i class="bi bi-arrow-up" aria-hidden="true"></i>
@@ -1162,7 +1179,7 @@
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
   <script src="js/main.js?v=6"></script>
   <script src="js/mods.js?v=1"></script>
-  <script src="js/mapa.js?v=1"></script>
+  <script src="js/mapa.js?v=2"></script>
   <!-- Escenas 3D (three.js). Si no carga, el sitio funciona igual. -->
   <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js" integrity="sha384-CI3ELBVUz9XQO+97x6nwMDPosPR5XvsxW2ua7N1Xeygeh1IxtgqtCkGfQY9WWdHu" crossorigin="anonymous"></script>
   <script src="js/escenas3d.js?v=5"></script>
