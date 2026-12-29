@@ -907,6 +907,159 @@ code {
   margin: 0;
 }
 
+/* ---------- Mapa actual (lo llena js/mapa.js) ---------- */
+.mapa-marco {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio);
+  background: var(--color-superficie);
+  transition: border-color var(--transicion);
+}
+
+.mapa-marco:hover {
+  border-color: var(--color-magenta);
+}
+
+/* El mapa es cuadrado: se reserva el espacio mientras carga */
+.mapa-marco img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: contain;
+}
+
+.mapa-ampliar {
+  position: absolute;
+  right: 0.75rem;
+  bottom: 0.75rem;
+  padding: 0.35rem 0.8rem;
+  border-radius: var(--radio-sm);
+  background: rgba(11, 12, 15, 0.82);
+  color: var(--color-texto);
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+.mapa-aviso {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.1rem;
+  min-height: 300px;
+  text-align: center;
+}
+
+.mapa-aviso > .bi {
+  font-size: 3rem;
+  line-height: 1;
+  color: var(--color-texto-tenue);
+}
+
+.mapa-aviso p {
+  margin-bottom: 0;
+  font-size: 1.1rem;
+}
+
+.mapa-datos {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.mapa-dato {
+  padding: 1.25rem;
+}
+
+.mapa-dato h3 {
+  font-size: 1.05rem;
+  color: var(--color-texto-suave);
+}
+
+.mapa-dato .mapa-valor {
+  margin-bottom: 0;
+  font-family: var(--fuente-titulos);
+  font-weight: 700;
+  font-size: clamp(1.4rem, 5vw, 1.75rem);
+  line-height: 1.15;
+  color: var(--color-texto);
+  overflow-wrap: anywhere;
+}
+
+.mapa-dato .mapa-nota {
+  margin-top: 0.4rem;
+  font-size: 0.88rem;
+}
+
+.mapa-dato .btn-icono {
+  margin-top: 0.75rem;
+}
+
+.mapa-datos .mapa-boton {
+  grid-column: 1 / -1;
+}
+
+.mapa-boton {
+  white-space: normal;
+  text-align: center;
+}
+
+.mapa-lista {
+  height: auto;
+  margin-top: 1.5rem;
+}
+
+.mapa-total {
+  margin-left: 0.35rem;
+  color: var(--color-dorado);
+}
+
+.mapa-monumentos {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.6rem 1.5rem;
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 576px) {
+  .mapa-monumentos {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 992px) {
+  .mapa-monumentos {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.mapa-monumentos li {
+  display: flex;
+  align-items: baseline;
+  gap: 0.65rem;
+}
+
+.mapa-monumentos li::before {
+  content: "";
+  flex-shrink: 0;
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  background: var(--color-violeta);
+  transform: rotate(45deg) translate(-1px, -1px);
+}
+
+.mapa-credito {
+  margin: 1rem 0 0;
+  font-size: 0.85rem;
+  color: var(--color-texto-tenue);
+  text-align: center;
+}
+
 /* ---------- Reglas (reglamento) ---------- */
 /* Fondo propio: brasas tenues y franjas de advertencia arriba y abajo */
 .seccion-reglas {

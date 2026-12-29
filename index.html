@@ -40,7 +40,7 @@
   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" integrity="sha384-XGjxtQfXaH2tnPFa9x+ruJTuLE3Aa6LhHSWRr1XeTyhezb4abCG4ccI5AkVDxqC+" crossorigin="anonymous" rel="stylesheet">
 
   <!-- Estilos propios -->
-  <link href="css/style.css?v=8" rel="stylesheet">
+  <link href="css/style.css?v=9" rel="stylesheet">
 </head>
 <body data-bs-theme="dark">
 
@@ -63,6 +63,7 @@
             <li class="nav-item"><a class="nav-link" href="#servidor">Servidor</a></li>
             <li class="nav-item"><a class="nav-link" href="#mods">Mods</a></li>
             <li class="nav-item"><a class="nav-link" href="#horarios">Raids y wipes</a></li>
+            <li class="nav-item"><a class="nav-link" href="#mapa">Mapa</a></li>
             <li class="nav-item"><a class="nav-link" href="#reglas">Reglas</a></li>
             <li class="nav-item"><a class="nav-link" href="#comandos">Comandos</a></li>
             <li class="nav-item"><a class="nav-link" href="#unirse">Unirse</a></li>
@@ -387,6 +388,72 @@
             </div>
           </div>
         </div>
+      </div>
+    </section>
+
+    <!-- ========== MAPA ACTUAL ==========
+         Los datos salen de data/mapa.json (js/mapa.js).
+         En cada wipe se reemplaza ese archivo. -->
+    <section class="seccion" id="mapa" aria-labelledby="titulo-mapa">
+      <div class="container">
+        <div class="text-center revelar">
+          <span class="etiqueta-seccion">Mapa del servidor</span>
+          <h2 class="titulo-seccion" id="titulo-mapa">Mapa <span class="texto-neon">actual</span></h2>
+          <p class="intro-seccion">El mapa cambia en cada wipe. Así está ahora.</p>
+        </div>
+
+        <div class="row g-4">
+          <!-- Imagen, o aviso si todavía no hay -->
+          <div class="col-lg-7 revelar">
+            <a class="mapa-marco" id="mapa-enlace-imagen" target="_blank" rel="noopener" aria-label="Abrir la imagen del mapa en grande (se abre en otra pestaña)" hidden>
+              <img id="mapa-imagen" alt="Mapa actual del servidor TrustMe">
+              <span class="mapa-ampliar" aria-hidden="true"><i class="bi bi-arrows-fullscreen"></i> Ver en grande</span>
+            </a>
+            <div class="tarjeta mapa-aviso" id="mapa-aviso">
+              <i class="bi bi-map" aria-hidden="true"></i>
+              <p id="mapa-aviso-texto">Cargando el mapa…</p>
+              <noscript><p>Activa JavaScript para ver el mapa.</p></noscript>
+            </div>
+          </div>
+
+          <!-- Datos del mapa -->
+          <div class="col-lg-5 revelar retraso-10">
+            <div class="mapa-datos">
+              <div class="tarjeta mapa-dato">
+                <h3>Tamaño</h3>
+                <p class="mapa-valor" id="mapa-tamano">—</p>
+              </div>
+              <div class="tarjeta mapa-dato">
+                <h3>Semilla</h3>
+                <p class="mapa-valor" id="mapa-semilla">—</p>
+                <button class="btn-icono" id="mapa-copiar" type="button" aria-label="Copiar la semilla del mapa" hidden>
+                  <i class="bi bi-copy" aria-hidden="true"></i> Copiar
+                </button>
+              </div>
+              <div class="tarjeta mapa-dato">
+                <h3>Fecha del wipe</h3>
+                <p class="mapa-valor" id="mapa-wipe">—</p>
+                <p class="mapa-nota" id="mapa-wipe-hora"></p>
+              </div>
+              <div class="tarjeta mapa-dato">
+                <h3>Próximo wipe</h3>
+                <p class="mapa-valor" id="mapa-proximo">—</p>
+                <p class="mapa-nota"><a href="#horarios">Ver contador</a></p>
+              </div>
+              <a class="btn-tm btn-neon mapa-boton" id="mapa-rustmaps" target="_blank" rel="noopener" hidden>
+                Ver mapa interactivo en RustMaps <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sin "revelar": la lista llega después y puede ser más alta que la pantalla -->
+        <div class="tarjeta mapa-lista" id="mapa-bloque-monumentos" hidden>
+          <h3>Monumentos <span class="mapa-total" id="mapa-total"></span></h3>
+          <ul class="mapa-monumentos" id="mapa-monumentos"></ul>
+        </div>
+
+        <p class="mapa-credito">Imagen del mapa: RustMaps.com</p>
       </div>
     </section>
 
@@ -1095,6 +1162,7 @@
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
   <script src="js/main.js?v=6"></script>
   <script src="js/mods.js?v=1"></script>
+  <script src="js/mapa.js?v=1"></script>
   <!-- Escenas 3D (three.js). Si no carga, el sitio funciona igual. -->
   <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js" integrity="sha384-CI3ELBVUz9XQO+97x6nwMDPosPR5XvsxW2ua7N1Xeygeh1IxtgqtCkGfQY9WWdHu" crossorigin="anonymous"></script>
   <script src="js/escenas3d.js?v=5"></script>
