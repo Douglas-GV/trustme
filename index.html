@@ -40,7 +40,7 @@
   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" integrity="sha384-XGjxtQfXaH2tnPFa9x+ruJTuLE3Aa6LhHSWRr1XeTyhezb4abCG4ccI5AkVDxqC+" crossorigin="anonymous" rel="stylesheet">
 
   <!-- Estilos propios -->
-  <link href="css/style.css?v=11" rel="stylesheet">
+  <link href="css/style.css?v=12" rel="stylesheet">
 </head>
 <body data-bs-theme="dark">
 
@@ -85,7 +85,8 @@
     <!-- ========== HERO ========== -->
     <section class="hero text-center" id="inicio">
       <div class="hero-fondo" aria-hidden="true"></div>
-      <div class="escena-3d escena-hero" data-escena="items" aria-hidden="true"></div>
+      <!-- El video lo carga js/main.js (versión liviana en móvil) -->
+      <video class="hero-video" data-video="video/inicio.mp4?v=1" data-video-movil="video/inicio-movil.mp4?v=1" muted loop playsinline preload="none" disablepictureinpicture tabindex="-1" aria-hidden="true"></video>
       <div class="container">
         <img class="hero-logo revelar" src="img/logo.png" alt="Logo de TrustMe" width="140" height="140">
         <h1 class="hero-titulo revelar">TrustMe</h1>
@@ -1170,11 +1171,8 @@
   </div>
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
-  <script src="js/main.js?v=6"></script>
+  <script src="js/main.js?v=7"></script>
   <script src="js/mods.js?v=1"></script>
   <script src="js/mapa.js?v=2"></script>
-  <!-- Ítems 3D de la portada (three.js). Si no carga, el sitio funciona igual. -->
-  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js" integrity="sha384-CI3ELBVUz9XQO+97x6nwMDPosPR5XvsxW2ua7N1Xeygeh1IxtgqtCkGfQY9WWdHu" crossorigin="anonymous"></script>
-  <script src="js/escenas3d.js?v=6"></script>
 </body>
 </html>

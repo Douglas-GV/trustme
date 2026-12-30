@@ -23,6 +23,12 @@
   [headers.values]
     Cache-Control = "public, max-age=0, must-revalidate"
 
+# Video de la portada: se guarda 30 días (si lo cambias, sube el ?v= en index.html)
+[[headers]]
+  for = "/video/*"
+  [headers.values]
+    Cache-Control = "public, max-age=2592000"
+
 # Caché para CSS y JS: siempre se revisa si hay versión nueva, así los cambios se ven al instante
 [[headers]]
   for = "/css/*"

@@ -235,6 +235,39 @@
     elementosRevelar.forEach(function (el) { observadorRevelar.observe(el); });
   }
 
+  /* ---------- Video de fondo de la portada ----------
+     No se carga con "movimiento reducido" ni con ahorro de datos: queda la imagen. */
+  var videoHero = document.querySelector(".hero-video");
+  var ahorroDatos = navigator.connection && navigator.connection.saveData;
+  if (videoHero && !reducirMovimiento && !ahorroDatos) {
+    var esMovil = window.matchMedia("(max-width: 767px)").matches;
+    videoHero.muted = true;
+    videoHero.src = esMovil ? videoHero.dataset.videoMovil : videoHero.dataset.video;
+    videoHero.addEventListener("playing", function () {
+      videoHero.parentNode.classList.add("con-video");
+    }, { once: true });
+
+    var reproducirHero = function () {
+      var intento = videoHero.play();
+      if (intento) intento.catch(function () { /* el navegador lo bloqueó: queda la imagen */ });
+    };
+    var heroALaVista = true;
+    // Al volver a la pestaña, sigue si el navegador lo había pausado
+    document.addEventListener("visibilitychange", function () {
+      if (!document.hidden && heroALaVista && videoHero.paused) reproducirHero();
+    });
+    // Se pausa cuando la portada no está a la vista
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(function (entradas) {
+        heroALaVista = entradas[entradas.length - 1].isIntersecting;
+        if (heroALaVista) reproducirHero();
+        else videoHero.pause();
+      }).observe(videoHero);
+    } else {
+      reproducirHero();
+    }
+  }
+
   /* ---------- Barra de progreso + parallax del fondo del hero ---------- */
   if (!reducirMovimiento) {
     var barraProgreso = document.createElement("div");
